@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="oZ9ECUG36UKEyWuOr_h14g" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="asfromania.ro/app.php/ro/a/1829/entit%C4%83%C8%9Bi-autorizate-de-asf-%28registrul-public-siif%29" DesignTimeRectangle="871, 591, 179, 17" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='blockrandom' tag='IFRAME' /&gt;&lt;webctrl aaname='Entităţi radiate din registru' tag='A' /&gt;" Guid="e7381b65-8e12-46fe-bbc9-0cc1c453d45e" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Autoritatea de Supraveghere Financiară - Entități autorizate de ASF (Registrul public SIIF)' /&gt;" SearchSteps="Selector" Version="V6">
+      <imageRef attrName="InformativeScreenshot" originalValue="6cfa8a779428f555042b4cc081c2fa14.jpg" xmlns="">0GGn_Q5dcik-hG64jNGbH1Q</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">None</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

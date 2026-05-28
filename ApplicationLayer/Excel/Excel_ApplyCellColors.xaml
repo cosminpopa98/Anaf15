@@ -1,0 +1,755 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Excel_ApplyCellColors" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ue="clr-namespace:UiPath.Excel;assembly=UiPath.Excel.Activities" xmlns:ueab="clr-namespace:UiPath.Excel.Activities.Business;assembly=UiPath.Excel.Activities" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_dtFooter" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_strExcelPath" Type="InArgument(x:String)" />
+    <x:Property Name="in_strSheetName" Type="InArgument(x:String)" />
+    <x:Property Name="in_dict_CuiColors" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="in_boolDryRun" Type="InArgument(x:Boolean)" />
+    <x:Property Name="in_dtCurrentYearData" Type="InArgument(sd:DataTable)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>UiPath.Platform</x:String>
+      <x:String>UiPath.Excel.Activities.Business</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.Excel.Model</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>UiPath.CodedWorkflows</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Excel_ApplyCellColors" sap:VirtualizedContainerService.HintSize="640,4346" sap2010:WorkflowViewState.IdRef="Sequence_Root">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Sheet" />
+      <Variable x:TypeArguments="x:Int32" Name="int_cuiColIdx" />
+      <Variable x:TypeArguments="x:String" Name="str_lastColLetter" />
+      <Variable x:TypeArguments="x:String" Name="str_cuiColLetter" />
+      <Variable x:TypeArguments="x:Int32" Name="int_rowNum" />
+      <Variable x:TypeArguments="x:Int32" Name="int_nextEmptyRow" />
+      <Variable x:TypeArguments="scg:List(x:String)" Name="lst_greenToAdd" />
+      <Variable x:TypeArguments="x:Int32" Name="int_coloredRows" />
+      <Variable x:TypeArguments="x:String" Name="str_cuiVal" />
+      <Variable x:TypeArguments="x:String" Name="str_denumireColLetter" />
+      <Variable x:TypeArguments="x:String" Name="str_tipColLetter" />
+      <Variable x:TypeArguments="x:String" Name="str_obsColLetter" />
+      <Variable x:TypeArguments="sd:DataRow" Name="dr_currentYearRow" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log - Start" sap:VirtualizedContainerService.HintSize="560,175" sap2010:WorkflowViewState.IdRef="Log_Start" Level="Info" Message="[&quot;[Excel_ApplyCellColors] Start - Sheet: '&quot; &amp; in_strSheetName &amp; &quot;' | Entries: &quot; &amp; If(in_dict_CuiColors IsNot Nothing, in_dict_CuiColors.Count.ToString(), &quot;0&quot;) &amp; &quot; | DryRun: &quot; &amp; in_boolDryRun.ToString()]" />
+    <If Condition="[Not in_boolDryRun]" DisplayName="If Not DryRun" sap:VirtualizedContainerService.HintSize="560,3925" sap2010:WorkflowViewState.IdRef="If_DryRun">
+      <If.Then>
+        <Sequence DisplayName="Then - Apply Colors" sap:VirtualizedContainerService.HintSize="558,3560" sap2010:WorkflowViewState.IdRef="Seq_Then">
+          <Sequence.Variables>
+            <Variable x:TypeArguments="x:Int32" Name="int_nameColIdx" />
+            <Variable x:TypeArguments="x:String" Name="str_nameColLetter" />
+          </Sequence.Variables>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:ReadRange AddHeaders="True" DataTable="[dt_Sheet]" DisplayName="Read range Banci" sap:VirtualizedContainerService.HintSize="524,227" sap2010:WorkflowViewState.IdRef="ReadRange_3" SheetName="[in_strSheetName]" WorkbookPath="[in_strExcelPath]">
+            <ui:ReadRange.Range>
+              <InArgument x:TypeArguments="x:String">
+                <Literal x:TypeArguments="x:String" Value="" />
+              </InArgument>
+            </ui:ReadRange.Range>
+          </ui:ReadRange>
+          <Assign DisplayName="Find CUI column index" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_CuiIdx">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Int32">[int_cuiColIdx]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Int32">[If(dt_Sheet IsNot Nothing AndAlso dt_Sheet.Columns.Contains("CUI"), dt_Sheet.Columns.IndexOf("CUI"), -1)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Find name column index" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_2">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Int32">[int_nameColIdx]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Int32">[CInt(If(dt_Sheet IsNot Nothing AndAlso dt_Sheet.Columns.Contains("DENUMIRE INSTITUTIE FINANCIARA " &amp; Now.Year.ToString()), dt_Sheet.Columns.IndexOf("DENUMIRE INSTITUTIE FINANCIARA " &amp; Now.Year.ToString()), -1))]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Calc last column letter" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_LastCol">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[str_lastColLetter]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[If(dt_Sheet IsNot Nothing AndAlso dt_Sheet.Columns.Count &gt; 0, Chr(64 + dt_Sheet.Columns.Count).ToString(), "Z")]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Calc CUI column letter" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_CuiLetter">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[str_cuiColLetter]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[If(int_cuiColIdx &gt;= 0, Chr(65 + int_cuiColIdx).ToString(), "A")]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Calc name column letter" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_3">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[str_nameColLetter]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[If(int_nameColIdx &gt;= 0, Chr(65 + int_nameColIdx).ToString(), "A")]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Init row counter" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_RowNum">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Int32">[int_rowNum]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Int32">[2]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Calc first empty row" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_NextRow">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Int32">[int_nextEmptyRow]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Int32">[If(dt_Sheet IsNot Nothing, dt_Sheet.Rows.Count + 2, 2)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dt_Sheet]" DisplayName="For Each Row - Color by CUI" sap:VirtualizedContainerService.HintSize="524,2000" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+            <ui:ForEachRow.Body>
+              <ActivityAction x:TypeArguments="sd:DataRow">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="522,1818" sap2010:WorkflowViewState.IdRef="Seq_RowBody">
+                  <Sequence.Variables>
+                    <Variable x:TypeArguments="x:String" Name="str_nameVal" />
+                  </Sequence.Variables>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <Assign DisplayName="Get CUI value" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_CuiVal">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[str_cuiVal]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">[If(int_cuiColIdx &gt;= 0 AndAlso Not IsDBNull(CurrentRow(int_cuiColIdx)), CurrentRow(int_cuiColIdx).ToString().Trim(), String.Empty)]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Get name value" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[str_nameVal]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">[If(int_cuiColIdx &gt;= 0 AndAlso Not IsDBNull(CurrentRow(int_cuiColIdx)), CurrentRow(int_cuiColIdx).ToString().Trim(), String.Empty)]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <If Condition="[Not String.IsNullOrEmpty(str_cuiVal) AndAlso in_dict_CuiColors IsNot Nothing AndAlso in_dict_CuiColors.ContainsKey(str_cuiVal)]" DisplayName="If CUI in dict" sap:VirtualizedContainerService.HintSize="488,57" sap2010:WorkflowViewState.IdRef="If_CuiInDict">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <If.Then>
+                      <Sequence DisplayName="Then - color row" sap:VirtualizedContainerService.HintSize="486,781" sap2010:WorkflowViewState.IdRef="Seq_ColorRow">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <If Condition="[in_dict_CuiColors(str_cuiVal).Contains(&quot;Green&quot;)]" DisplayName="If Green" sap:VirtualizedContainerService.HintSize="452,559" sap2010:WorkflowViewState.IdRef="If_Green">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <If.Then>
+                            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,330" sap2010:WorkflowViewState.IdRef="Seq_Green">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ui:SetRangeColor Color="[System.Drawing.Color.LIGHTGreen]" DisplayName="Set Color - Green" sap:VirtualizedContainerService.HintSize="416,270" sap2010:WorkflowViewState.IdRef="SetColor_Green" Range="[&quot;A&quot; &amp; int_rowNum.ToString() &amp; &quot;:&quot; &amp; str_lastColLetter &amp; int_rowNum.ToString()]" SheetName="[in_strSheetName]" WorkbookPath="[in_strExcelPath]" />
+                            </Sequence>
+                          </If.Then>
+                          <If.Else>
+                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </Sequence>
+                          </If.Else>
+                        </If>
+                        <If Condition="[in_dict_CuiColors(str_cuiVal).StartsWith(&quot;Orange&quot;)]" DisplayName="If Orange" sap:VirtualizedContainerService.HintSize="452,57" sap2010:WorkflowViewState.IdRef="If_Orange">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <If.Then>
+                            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,330" sap2010:WorkflowViewState.IdRef="Seq_Orange">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ui:SetRangeColor Color="[System.Drawing.Color.Orange]" DisplayName="Set Color - Orange" sap:VirtualizedContainerService.HintSize="416,270" sap2010:WorkflowViewState.IdRef="SetColor_Orange" Range="[&quot;A&quot; &amp; int_rowNum.ToString() &amp; &quot;:&quot; &amp; str_lastColLetter &amp; int_rowNum.ToString()]" SheetName="[in_strSheetName]" WorkbookPath="[in_strExcelPath]" />
+                            </Sequence>
+                          </If.Then>
+                          <If.Else>
+                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </Sequence>
+                          </If.Else>
+                        </If>
+                        <If Condition="[in_dict_CuiColors(str_cuiVal).StartsWith(&quot;Yellow&quot;)]" DisplayName="If Yellow" sap:VirtualizedContainerService.HintSize="452,57" sap2010:WorkflowViewState.IdRef="If_Yellow">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <If.Then>
+                            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,330" sap2010:WorkflowViewState.IdRef="Seq_Yellow">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ui:SetRangeColor Color="[System.Drawing.Color.Yellow]" DisplayName="Set Color - Yellow" sap:VirtualizedContainerService.HintSize="416,270" sap2010:WorkflowViewState.IdRef="SetColor_Yellow" Range="[&quot;A&quot; &amp; int_rowNum.ToString() &amp; &quot;:&quot; &amp; str_lastColLetter &amp; int_rowNum.ToString()]" SheetName="[in_strSheetName]" WorkbookPath="[in_strExcelPath]" />
+                            </Sequence>
+                          </If.Then>
+                          <If.Else>
+                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </Sequence>
+                          </If.Else>
+                        </If>
+                        <If Condition="[in_dict_CuiColors(str_cuiVal).StartsWith(&quot;Blue&quot;)]" DisplayName="If Blue" sap:VirtualizedContainerService.HintSize="452,48" sap2010:WorkflowViewState.IdRef="If_Blue">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <If.Then>
+                            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,330" sap2010:WorkflowViewState.IdRef="Seq_Blue">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ui:SetRangeColor Color="[System.Drawing.Color.LIGHTBlue]" DisplayName="Set Color - Blue" sap:VirtualizedContainerService.HintSize="416,270" sap2010:WorkflowViewState.IdRef="SetColor_Blue" Range="[&quot;A&quot; &amp; int_rowNum.ToString()]" SheetName="[in_strSheetName]" WorkbookPath="[in_strExcelPath]" />
+                            </Sequence>
+                          </If.Then>
+                          <If.Else>
+                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </Sequence>
+                          </If.Else>
+                        </If>
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="486,90" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                  <If Condition="[Not String.IsNullOrEmpty(str_cuiVal) AndAlso in_dict_CuiColors IsNot Nothing AndAlso in_dict_CuiColors.ContainsKey(str_cuiVal)]" DisplayName="If Name in dict" sap:VirtualizedContainerService.HintSize="488,1010" sap2010:WorkflowViewState.IdRef="If_2">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <If.Then>
+                      <Sequence DisplayName="Then - color row" sap:VirtualizedContainerService.HintSize="486,781" sap2010:WorkflowViewState.IdRef="Sequence_31">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <If Condition="[in_dict_CuiColors(str_nameVal).Contains(&quot;Green&quot;)]" DisplayName="If Green" sap:VirtualizedContainerService.HintSize="452,559" sap2010:WorkflowViewState.IdRef="If_3">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <If.Then>
+                            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,330" sap2010:WorkflowViewState.IdRef="Sequence_23">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ui:SetRangeColor Color="[System.Drawing.Color.LIGHTGreen]" DisplayName="Set Color - Green" sap:VirtualizedContainerService.HintSize="416,270" sap2010:WorkflowViewState.IdRef="SetRangeColor_1" Range="[&quot;A&quot; &amp; int_rowNum.ToString() &amp; &quot;:&quot; &amp; str_lastColLetter &amp; int_rowNum.ToString()]" SheetName="[in_strSheetName]" WorkbookPath="[in_strExcelPath]" />
+                            </Sequence>
+                          </If.Then>
+                          <If.Else>
+                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_24">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </Sequence>
+                          </If.Else>
+                        </If>
+                        <If Condition="[in_dict_CuiColors(str_cuiVal).StartsWith(&quot;Orange&quot;)]" DisplayName="If Orange" sap:VirtualizedContainerService.HintSize="452,57" sap2010:WorkflowViewState.IdRef="If_4">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <If.Then>
+                            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,330" sap2010:WorkflowViewState.IdRef="Sequence_25">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ui:SetRangeColor Color="[System.Drawing.Color.Orange]" DisplayName="Set Color - Orange" sap:VirtualizedContainerService.HintSize="416,270" sap2010:WorkflowViewState.IdRef="SetRangeColor_2" Range="[&quot;A&quot; &amp; int_rowNum.ToString() &amp; &quot;:&quot; &amp; str_lastColLetter &amp; int_rowNum.ToString()]" SheetName="[in_strSheetName]" WorkbookPath="[in_strExcelPath]" />
+                            </Sequence>
+                          </If.Then>
+                          <If.Else>
+                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_26">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </Sequence>
+                          </If.Else>
+                        </If>
+                        <If Condition="[in_dict_CuiColors(str_cuiVal).StartsWith(&quot;Yellow&quot;)]" DisplayName="If Yellow" sap:VirtualizedContainerService.HintSize="452,57" sap2010:WorkflowViewState.IdRef="If_5">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <If.Then>
+                            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,330" sap2010:WorkflowViewState.IdRef="Sequence_27">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ui:SetRangeColor Color="[System.Drawing.Color.Yellow]" DisplayName="Set Color - Yellow" sap:VirtualizedContainerService.HintSize="416,270" sap2010:WorkflowViewState.IdRef="SetRangeColor_3" Range="[&quot;A&quot; &amp; int_rowNum.ToString() &amp; &quot;:&quot; &amp; str_lastColLetter &amp; int_rowNum.ToString()]" SheetName="[in_strSheetName]" WorkbookPath="[in_strExcelPath]" />
+                            </Sequence>
+                          </If.Then>
+                          <If.Else>
+                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_28">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </Sequence>
+                          </If.Else>
+                        </If>
+                        <If Condition="[in_dict_CuiColors(str_cuiVal).StartsWith(&quot;Blue&quot;)]" DisplayName="If Blue" sap:VirtualizedContainerService.HintSize="452,48" sap2010:WorkflowViewState.IdRef="If_6">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <If.Then>
+                            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,330" sap2010:WorkflowViewState.IdRef="Sequence_29">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ui:SetRangeColor Color="[System.Drawing.Color.LIGHTBlue]" DisplayName="Set Color - Blue" sap:VirtualizedContainerService.HintSize="416,270" sap2010:WorkflowViewState.IdRef="SetRangeColor_4" Range="[&quot;A&quot; &amp; int_rowNum.ToString()]" SheetName="[in_strSheetName]" WorkbookPath="[in_strExcelPath]" />
+                            </Sequence>
+                          </If.Then>
+                          <If.Else>
+                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_30">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                            </Sequence>
+                          </If.Else>
+                        </If>
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="486,90" sap2010:WorkflowViewState.IdRef="Sequence_32">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                  <Assign DisplayName="Increment colored count" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_Incr">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Int32">[int_coloredRows]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Int32">[int_coloredRows + 1]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Next row ++" sap:VirtualizedContainerService.HintSize="488,166" sap2010:WorkflowViewState.IdRef="Assign_RowIncr">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Int32">[int_rowNum]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Int32">[int_rowNum + 1]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Sequence>
+              </ActivityAction>
+            </ui:ForEachRow.Body>
+          </ui:ForEachRow>
+          <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="524,48" sap2010:WorkflowViewState.IdRef="CommentOut_3">
+            <ui:CommentOut.Body>
+              <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="604,1410" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign DisplayName="Find Green CUIs not in table" sap:VirtualizedContainerService.HintSize="570,175" sap2010:WorkflowViewState.IdRef="Assign_GreenToAdd">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="scg:List(x:String)">[lst_greenToAdd]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="scg:List(x:String)">[If(in_dict_CuiColors Is Nothing OrElse dt_Sheet Is Nothing, New System.Collections.Generic.List(Of String)(), in_dict_CuiColors.Keys.Where(Function(k) in_dict_CuiColors(k).StartsWith("Green") AndAlso Not dt_Sheet.AsEnumerable().Any(Function(r) Not IsDBNull(r(int_cuiColIdx)) AndAlso r(int_cuiColIdx).ToString().Trim() = k)).ToList())]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <ForEach x:TypeArguments="x:String" DisplayName="For Each Green CUI - Add Row" sap:VirtualizedContainerService.HintSize="570,1175" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[lst_greenToAdd]">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ActivityAction x:TypeArguments="x:String">
+                    <ActivityAction.Argument>
+                      <DelegateInArgument x:TypeArguments="x:String" Name="greenCui" />
+                    </ActivityAction.Argument>
+                    <Sequence DisplayName="Body - Add Green Row" sap:VirtualizedContainerService.HintSize="520,1003" sap2010:WorkflowViewState.IdRef="Seq_AddGreen">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="486,943" sap2010:WorkflowViewState.IdRef="CommentOut_2">
+                        <ui:CommentOut.Body>
+                          <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,841" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <ui:WriteCell Cell="[str_cuiColLetter &amp; int_nextEmptyRow.ToString()]" DisplayName="Write CUI in new row" sap:VirtualizedContainerService.HintSize="416,279" sap2010:WorkflowViewState.IdRef="WriteCell_1" SheetName="[in_strSheetName]" Text="[greenCui]" WorkbookPath="[in_strExcelPath]" />
+                            <If Condition="[in_dtCurrentYearData IsNot Nothing]" DisplayName="If CurrentYearData available (new row)" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="If_CurrentYearData_NewRow">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <If.Then>
+                                <Sequence DisplayName="Then - Write current year data" sap:VirtualizedContainerService.HintSize="486,1343" sap2010:WorkflowViewState.IdRef="Seq_WriteData_NewRow">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <Assign DisplayName="Find current year row" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_FindRow_NewRow">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="sd:DataRow">[dr_currentYearRow]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="sd:DataRow">[If(in_dtCurrentYearData.Columns.Contains("CUI"), in_dtCurrentYearData.AsEnumerable().FirstOrDefault(Function(r) r("CUI").ToString.Trim() = greenCui), in_dtCurrentYearData.AsEnumerable().FirstOrDefault(Function(r) r(7).ToString.Trim().Split("/"c)(0) = greenCui))]</InArgument>
+                                    </Assign.Value>
+                                  </Assign>
+                                  <If Condition="[dr_currentYearRow IsNot Nothing]" DisplayName="If Found" sap:VirtualizedContainerService.HintSize="452,1108" sap2010:WorkflowViewState.IdRef="If_Found_NewRow">
+                                    <If.Then>
+                                      <Sequence DisplayName="Then - Write cells" sap:VirtualizedContainerService.HintSize="450,888" sap2010:WorkflowViewState.IdRef="Seq_WriteCells_NewRow">
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                        <ui:WriteCell Cell="[str_denumireColLetter &amp; int_nextEmptyRow.ToString()]" DisplayName="Write Denumire (new row)" sap:VirtualizedContainerService.HintSize="416,279" sap2010:WorkflowViewState.IdRef="WriteCell_Denumire_NewRow" SheetName="[in_strSheetName]" Text="[If(dr_currentYearRow.Table.Columns.Contains(&quot;DENUMIREA ENTITATII&quot;), dr_currentYearRow(&quot;DENUMIREA ENTITATII&quot;).ToString.Trim(), If(dr_currentYearRow.Table.Columns.Contains(&quot;DENUMIRE&quot;), dr_currentYearRow(&quot;DENUMIRE&quot;).ToString.Trim(), dr_currentYearRow(4).ToString.Trim()))]" WorkbookPath="[in_strExcelPath]" />
+                                        <ui:WriteCell Cell="[str_tipColLetter &amp; int_nextEmptyRow.ToString()]" DisplayName="Write Tip (new row)" sap:VirtualizedContainerService.HintSize="416,279" sap2010:WorkflowViewState.IdRef="WriteCell_Tip_NewRow" SheetName="[in_strSheetName]" Text="[If(dr_currentYearRow.Table.Columns.Contains(&quot;FORMA JURIDICA A ENTITATII&quot;), dr_currentYearRow(&quot;FORMA JURIDICA A ENTITATII&quot;).ToString.Trim(), If(dr_currentYearRow.Table.Columns.Contains(&quot;TIP&quot;), dr_currentYearRow(&quot;TIP&quot;).ToString.Trim(), dr_currentYearRow(5).ToString.Trim()))]" WorkbookPath="[in_strExcelPath]" />
+                                        <ui:WriteCell Cell="[str_obsColLetter &amp; int_nextEmptyRow.ToString()]" DisplayName="Write Obs (new row)" sap:VirtualizedContainerService.HintSize="416,270" sap2010:WorkflowViewState.IdRef="WriteCell_Obs_NewRow" SheetName="[in_strSheetName]" Text="[If(dr_currentYearRow.Table.Columns.Contains(&quot;OBSERVATII&quot;), dr_currentYearRow(&quot;OBSERVATII&quot;).ToString.Trim(), dr_currentYearRow(6).ToString.Trim())]" WorkbookPath="[in_strExcelPath]" />
+                                      </Sequence>
+                                    </If.Then>
+                                    <If.Else>
+                                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                      </Sequence>
+                                    </If.Else>
+                                  </If>
+                                </Sequence>
+                              </If.Then>
+                              <If.Else>
+                                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="486,90" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </Sequence>
+                              </If.Else>
+                            </If>
+                            <ui:SetRangeColor Color="[System.Drawing.Color.LIGHTGreen]" DisplayName="Set Color - Green (new row)" sap:VirtualizedContainerService.HintSize="416,279" sap2010:WorkflowViewState.IdRef="SetColor_NewGreen" Range="[&quot;A&quot; &amp; int_nextEmptyRow.ToString() &amp; &quot;:&quot; &amp; str_lastColLetter &amp; int_nextEmptyRow.ToString()]" SheetName="[in_strSheetName]" WorkbookPath="[in_strExcelPath]" />
+                            <Assign DisplayName="Next empty row ++" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_NextRowIncr">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="x:Int32">[int_nextEmptyRow]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="x:Int32">[int_nextEmptyRow + 1]</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                          </Sequence>
+                        </ui:CommentOut.Body>
+                      </ui:CommentOut>
+                    </Sequence>
+                  </ActivityAction>
+                </ForEach>
+              </Sequence>
+            </ui:CommentOut.Body>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:CommentOut>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else - DryRun skip" sap:VirtualizedContainerService.HintSize="558,226" sap2010:WorkflowViewState.IdRef="Seq_DryRun">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:LogMessage DisplayName="Log - DryRun" sap:VirtualizedContainerService.HintSize="524,166" sap2010:WorkflowViewState.IdRef="Log_DryRun" Level="Warn" Message="[&quot;[Excel_ApplyCellColors] DryRun=True - operatii Excel omise&quot;]">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:LogMessage>
+        </Sequence>
+      </If.Else>
+    </If>
+    <ueab:ExcelProcessScopeX DisplayAlerts="{x:Null}" ExistingProcessAction="{x:Null}" FileConflictResolution="{x:Null}" LaunchMethod="{x:Null}" LaunchTimeout="{x:Null}" MacroSettings="{x:Null}" ProcessMode="{x:Null}" ShowExcelWindow="{x:Null}" DisplayName="Excel Process Scope" sap:VirtualizedContainerService.HintSize="560,57" sap2010:WorkflowViewState.IdRef="ExcelProcessScopeX_1">
+      <ueab:ExcelProcessScopeX.Body>
+        <ActivityAction x:TypeArguments="ui:IExcelProcess">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="ui:IExcelProcess" Name="ExcelProcessScopeTag" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="486,902" sap2010:WorkflowViewState.IdRef="Sequence_3">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ueab:ExcelApplicationCard CreateNewFile="False" DisplayName="Use Excel File" sap:VirtualizedContainerService.HintSize="452,842" sap2010:WorkflowViewState.IdRef="ExcelApplicationCard_1" ResizeWindow="None" WorkbookPath="[in_strExcelPath]">
+              <ueab:ExcelApplicationCard.Body>
+                <ActivityAction x:TypeArguments="ue:IWorkbookQuickHandle">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="ue:IWorkbookQuickHandle" Name="Excel" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,622" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <TryCatch.Try>
+                        <ueab:WriteRangeX Append="True" Destination="[Excel.Sheet(in_strSheetName)]" DisplayName="Write DataTable to Excel" ExcludeHeaders="True" sap:VirtualizedContainerService.HintSize="450,190" sap2010:WorkflowViewState.IdRef="WriteRangeX_1" IgnoreEmptySource="False" Source="[in_dtFooter]" />
+                      </TryCatch.Try>
+                      <TryCatch.Catches>
+                        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+                          <ActivityAction x:TypeArguments="s:Exception">
+                            <ActivityAction.Argument>
+                              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                            </ActivityAction.Argument>
+                            <Sequence DisplayName="Catch - Exception" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_21">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;No Footer DT&quot;]" />
+                            </Sequence>
+                          </ActivityAction>
+                        </Catch>
+                      </TryCatch.Catches>
+                      <TryCatch.Finally>
+                        <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_22">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </Sequence>
+                      </TryCatch.Finally>
+                    </TryCatch>
+                    <ueab:RemoveDuplicatesX DisplayName="Remove Duplicates" sap:VirtualizedContainerService.HintSize="416,283" sap2010:WorkflowViewState.IdRef="RemoveDuplicatesX_2" Range="[Excel.Sheet(in_strSheetName)]">
+                      <ueab:RemoveDuplicatesX.Columns>
+                        <scg:List x:TypeArguments="InArgument(x:String)" Capacity="4">
+                          <InArgument x:TypeArguments="x:String">CUI</InArgument>
+                          <InArgument x:TypeArguments="x:String">["DENUMIRE INSTITUTIE FINANCIARA "+now.year.ToString]</InArgument>
+                        </scg:List>
+                      </ueab:RemoveDuplicatesX.Columns>
+                    </ueab:RemoveDuplicatesX>
+                    <ueab:RemoveDuplicatesX ColumnsCompareMode="AllColumns" DisplayName="Remove Duplicates" sap:VirtualizedContainerService.HintSize="416,222" sap2010:WorkflowViewState.IdRef="RemoveDuplicatesX_3" Range="[Excel.Sheet(in_strSheetName)]">
+                      <ueab:RemoveDuplicatesX.Columns>
+                        <scg:List x:TypeArguments="InArgument(x:String)" Capacity="4">
+                          <InArgument x:TypeArguments="x:String">["DENUMIRE INSTITUTIE FINANCIARA "+now.year.ToString]</InArgument>
+                        </scg:List>
+                      </ueab:RemoveDuplicatesX.Columns>
+                    </ueab:RemoveDuplicatesX>
+                  </Sequence>
+                </ActivityAction>
+              </ueab:ExcelApplicationCard.Body>
+            </ueab:ExcelApplicationCard>
+          </Sequence>
+        </ActivityAction>
+      </ueab:ExcelProcessScopeX.Body>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ueab:ExcelProcessScopeX>
+    <ui:LogMessage DisplayName="Log - Done" sap:VirtualizedContainerService.HintSize="560,166" sap2010:WorkflowViewState.IdRef="Log_Done" Level="Info" Message="[&quot;[Excel_ApplyCellColors] Done - Rows colored/added: &quot; &amp; int_coloredRows.ToString()]" />
+  </Sequence>
+</Activity>

@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Click 'Entităţi radiate din re…'",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "oPH4CYfKO062TQk4kg00uA",
+  "Reference": "v5azIUyBXEyi9dDb5OaNQw/oPH4CYfKO062TQk4kg00uA",
+  "ParentRef": "v5azIUyBXEyi9dDb5OaNQw/PV7P9eJvTkawB22Lht4q-Q",
+  "Created": "2026-05-27T10:15:11.5759209Z",
+  "Updated": "2026-05-27T10:15:11.5759209Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=25.10.33.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=25.12.1.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

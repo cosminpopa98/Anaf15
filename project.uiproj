@@ -1,0 +1,6 @@
+{
+  "Name": "ANAF15_ActualizareRegistruPopulatie",
+  "ProjectType": "Process",
+  "Description": "This process automates the update of the financial institutions population register by extracting data from official sources (BNR and ASF), comparing it with existing Excel data, and applying predefined business classification rules, including visual color coding, to ensure consistency, accuracy, and auditability.",
+  "MainFile": "Main.xaml"
+}

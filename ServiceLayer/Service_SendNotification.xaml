@@ -1,0 +1,277 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Service_SendNotification" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:umae="clr-namespace:UiPath.Mail.Activities.Enums;assembly=UiPath.Mail.Activities" xmlns:umame="clr-namespace:UiPath.MicrosoftOffice365.Activities.Mail.Enums;assembly=UiPath.Mail.Activities" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.Mail.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_strSubject" Type="InArgument(x:String)" />
+    <x:Property Name="in_strBodyHtml" Type="InArgument(x:String)" />
+    <x:Property Name="in_strToRecipients" Type="InArgument(x:String)" />
+    <x:Property Name="in_strAttachmentPath" Type="InArgument(x:String)" />
+    <x:Property Name="in_dictConfig" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Mail</x:String>
+      <x:String>UiPath.Mail.Activities.Enums</x:String>
+      <x:String>UiPath.Shared.Activities.Utils</x:String>
+      <x:String>UiPath.Mail.Outlook.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Mail.Activities</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Mail.Enums</x:String>
+      <x:String>UiPath.Mail.SMTP.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>OS.Fuzzy.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Service_SendNotification" sap:VirtualizedContainerService.HintSize="953,3427" sap2010:WorkflowViewState.IdRef="Sequence_Root">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="strMode" />
+      <Variable x:TypeArguments="x:String" Name="strFrom" />
+      <Variable x:TypeArguments="x:String" Name="strSmtpHost" />
+      <Variable x:TypeArguments="x:Int32" Name="intSmtpPort" />
+      <Variable x:TypeArguments="x:Boolean" Name="boolUseSsl" />
+      <Variable x:TypeArguments="x:String" Name="strEffectiveRecipients" />
+      <Variable x:TypeArguments="scg:List(x:String)" Name="listAttachments" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log — SendNotification Started (LogMessage)" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Log_Start" Level="Info" Message="[&quot;[SendNotification] ══ Notification requested. Subject: '&quot; &amp; in_strSubject &amp; &quot;' | To override: '&quot; &amp; in_strToRecipients &amp; &quot;' ══&quot;]" />
+    <TryCatch DisplayName="TryCatch — SendNotification (non-critical)" sap:VirtualizedContainerService.HintSize="488,3063" sap2010:WorkflowViewState.IdRef="TryCatch_Outer">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <TryCatch.Try>
+        <Sequence DisplayName="Seq — Resolve Config and Send" sap:VirtualizedContainerService.HintSize="486,2694" sap2010:WorkflowViewState.IdRef="Seq_DoSend">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <If Condition="[String.IsNullOrWhiteSpace(in_strSubject) OrElse String.IsNullOrWhiteSpace(in_strBodyHtml)]" DisplayName="If — Subject or Body empty?" sap:VirtualizedContainerService.HintSize="452,342" sap2010:WorkflowViewState.IdRef="If_EmptyInputs">
+            <If.Then>
+              <Throw DisplayName="Throw — Missing Subject or Body" Exception="[New UiPath.Core.BusinessRuleException(&quot;[SendNotification] in_strSubject or in_strBodyHtml is blank — cannot send notification.&quot;)]" sap:VirtualizedContainerService.HintSize="450,91" sap2010:WorkflowViewState.IdRef="Throw_EmptyInputs" />
+            </If.Then>
+          </If>
+          <Assign DisplayName="Assign — strMode (default Outlook)" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_Mode">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[strMode]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[If(in_dictConfig IsNot Nothing AndAlso in_dictConfig.ContainsKey("NotificationMode") AndAlso Not String.IsNullOrEmpty(in_dictConfig("NotificationMode").ToString()), in_dictConfig("NotificationMode").ToString(), "Outlook")]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Assign — strFrom" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_From">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[strFrom]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[If(in_dictConfig IsNot Nothing AndAlso in_dictConfig.ContainsKey("NotificationFrom"), in_dictConfig("NotificationFrom").ToString(), "")]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Assign — strSmtpHost" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_SmtpHost">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[strSmtpHost]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[If(in_dictConfig IsNot Nothing AndAlso in_dictConfig.ContainsKey("SmtpHost"), in_dictConfig("SmtpHost").ToString(), "")]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Assign — intSmtpPort (default 587)" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_SmtpPort">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Int32">[intSmtpPort]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Int32">[If(in_dictConfig IsNot Nothing AndAlso in_dictConfig.ContainsKey("SmtpPort") AndAlso Not String.IsNullOrEmpty(in_dictConfig("SmtpPort").ToString()), CInt(in_dictConfig("SmtpPort").ToString()), 587)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Assign — boolUseSsl (default True)" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_UseSsl">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Boolean">[boolUseSsl]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Boolean">[CBool(If(in_dictConfig IsNot Nothing AndAlso in_dictConfig.ContainsKey("SmtpUseSsl") AndAlso Not String.IsNullOrEmpty(in_dictConfig("SmtpUseSsl").ToString()), in_dictConfig("SmtpUseSsl").ToString(), "True"))]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Assign — strEffectiveRecipients" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_Recipients">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[strEffectiveRecipients]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[If(Not String.IsNullOrWhiteSpace(in_strToRecipients), in_strToRecipients, If(in_dictConfig IsNot Nothing AndAlso in_dictConfig.ContainsKey("NotificationTo"), in_dictConfig("NotificationTo").ToString(), ""))]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <If Condition="[String.IsNullOrWhiteSpace(strEffectiveRecipients)]" DisplayName="If — No recipient resolved?" sap:VirtualizedContainerService.HintSize="452,342" sap2010:WorkflowViewState.IdRef="If_NoRecipient">
+            <If.Then>
+              <Throw DisplayName="Throw — No recipient configured" Exception="[New UiPath.Core.BusinessRuleException(&quot;[SendNotification] No recipient address found. Set config key 'NotificationTo' or supply in_strToRecipients.&quot;)]" sap:VirtualizedContainerService.HintSize="450,91" sap2010:WorkflowViewState.IdRef="Throw_NoRecipient" />
+            </If.Then>
+          </If>
+          <Assign DisplayName="Assign — attachments list" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_Attachments">
+            <Assign.To>
+              <OutArgument x:TypeArguments="scg:List(x:String)">[listAttachments]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="scg:List(x:String)">[If(Not String.IsNullOrEmpty(in_strAttachmentPath) AndAlso System.IO.File.Exists(in_strAttachmentPath), New List(Of String) From {in_strAttachmentPath}, New List(Of String)())]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:LogMessage DisplayName="Log — Sending via {mode} (LogMessage)" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Log_Sending" Level="Info" Message="[&quot;[SendNotification] Mode: &quot; &amp; strMode &amp; &quot; | To: '&quot; &amp; strEffectiveRecipients &amp; &quot;' | Attach: '&quot; &amp; in_strAttachmentPath &amp; &quot;'&quot;]" />
+          <ui:SendOutlookMail Account="{x:Null}" Bcc="{x:Null}" Cc="{x:Null}" ContinueOnError="{x:Null}" MailMessage="{x:Null}" ReplyTo="{x:Null}" TimeoutMS="{x:Null}" UseRichTextEditor="{x:Null}" AttachmentsCollection="[listAttachments]" Body="[in_strBodyHtml]" ConnectionMode="LegacyConfiguration" DisplayName="Send Outlook Mail Message (SendOutlookMail)" sap:VirtualizedContainerService.HintSize="452,327" sap2010:WorkflowViewState.IdRef="SendOutlookMail_1" Importance="Normal" IsBodyHtml="True" IsDraft="False" Sensitivity="Normal" Subject="[in_strSubject]" To="[strEffectiveRecipients]" UseISConnection="False">
+            <ui:SendOutlookMail.ConnectionDetailsBackupSlot>
+              <usau:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="{x:Null}">
+                <usau:BackupSlot.BackupValues>
+                  <scg:Dictionary x:TypeArguments="umae:ConnectionDetails, scg:List(x:Object)" />
+                </usau:BackupSlot.BackupValues>
+              </usau:BackupSlot>
+            </ui:SendOutlookMail.ConnectionDetailsBackupSlot>
+            <ui:SendOutlookMail.Files>
+              <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
+            </ui:SendOutlookMail.Files>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:SendOutlookMail>
+          <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="452,57" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+            <ui:CommentOut.Body>
+              <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,928" sap2010:WorkflowViewState.IdRef="Sequence_1">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <If Condition="[String.Equals(strMode, &quot;SMTP&quot;, StringComparison.OrdinalIgnoreCase)]" DisplayName="If — SMTP mode?" sap:VirtualizedContainerService.HintSize="416,868" sap2010:WorkflowViewState.IdRef="If_SmtpMode">
+                  <If.Then>
+                    <ui:SendMail Bcc="{x:Null}" Cc="{x:Null}" ContinueOnError="{x:Null}" Email="{x:Null}" MailMessage="{x:Null}" Name="{x:Null}" Password="{x:Null}" ReplyTo="{x:Null}" ResourceAttachmentList="{x:Null}" ResourceAttachments="{x:Null}" Result="{x:Null}" SecurePassword="{x:Null}" TimeoutMS="{x:Null}" UseOAuth="{x:Null}" Action="Forward" AttachmentInputMode="FilePaths" AttachmentsCollection="[listAttachments]" Body="[in_strBodyHtml]" ConnectionMode="LegacyConfiguration" DisplayName="Send SMTP Mail Message (SendMail)" EnableSSL="True" From="[strFrom]" sap:VirtualizedContainerService.HintSize="338,399" sap2010:WorkflowViewState.IdRef="SendSmtpMailMessage_1" IgnoreCRL="False" IsBodyHtml="True" Port="[intSmtpPort]" SecureConnection="Auto" Server="[strSmtpHost]" Subject="[in_strSubject]" To="[strEffectiveRecipients]" UseISConnection="False" UseRichTextEditor="True">
+                      <ui:SendMail.AttachmentsBackup>
+                        <usau:BackupSlot x:TypeArguments="umame:AttachmentInputMode" StoredValue="FilePaths">
+                          <usau:BackupSlot.BackupValues>
+                            <scg:Dictionary x:TypeArguments="umame:AttachmentInputMode, scg:List(x:Object)" />
+                          </usau:BackupSlot.BackupValues>
+                        </usau:BackupSlot>
+                      </ui:SendMail.AttachmentsBackup>
+                      <ui:SendMail.ConnectionDetailsBackupSlot>
+                        <usau:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="LegacyConfiguration">
+                          <usau:BackupSlot.BackupValues>
+                            <scg:Dictionary x:TypeArguments="umae:ConnectionDetails, scg:List(x:Object)" />
+                          </usau:BackupSlot.BackupValues>
+                        </usau:BackupSlot>
+                      </ui:SendMail.ConnectionDetailsBackupSlot>
+                      <ui:SendMail.Files>
+                        <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
+                      </ui:SendMail.Files>
+                    </ui:SendMail>
+                  </If.Then>
+                  <If.Else>
+                    <ui:SendOutlookMail Account="{x:Null}" Bcc="{x:Null}" Cc="{x:Null}" ContinueOnError="{x:Null}" MailMessage="{x:Null}" ReplyTo="{x:Null}" TimeoutMS="{x:Null}" UseRichTextEditor="{x:Null}" AttachmentsCollection="[listAttachments]" Body="[in_strBodyHtml]" ConnectionMode="LegacyConfiguration" DisplayName="Send Outlook Mail Message (SendOutlookMail)" sap:VirtualizedContainerService.HintSize="338,295" sap2010:WorkflowViewState.IdRef="SendOutlookMailMessage_1" Importance="Normal" IsBodyHtml="True" IsDraft="False" Sensitivity="Normal" Subject="[in_strSubject]" To="[strEffectiveRecipients]" UseISConnection="False">
+                      <ui:SendOutlookMail.ConnectionDetailsBackupSlot>
+                        <usau:BackupSlot x:TypeArguments="umae:ConnectionDetails" StoredValue="{x:Null}">
+                          <usau:BackupSlot.BackupValues>
+                            <scg:Dictionary x:TypeArguments="umae:ConnectionDetails, scg:List(x:Object)" />
+                          </usau:BackupSlot.BackupValues>
+                        </usau:BackupSlot>
+                      </ui:SendOutlookMail.ConnectionDetailsBackupSlot>
+                      <ui:SendOutlookMail.Files>
+                        <scg:List x:TypeArguments="InArgument(x:String)" Capacity="0" />
+                      </ui:SendOutlookMail.Files>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </ui:SendOutlookMail>
+                  </If.Else>
+                </If>
+              </Sequence>
+            </ui:CommentOut.Body>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:CommentOut>
+          <ui:LogMessage DisplayName="Log — Notification sent (LogMessage)" sap:VirtualizedContainerService.HintSize="452,166" sap2010:WorkflowViewState.IdRef="Log_Sent" Level="Info" Message="[&quot;[SendNotification] Notification sent successfully via &quot; &amp; strMode &amp; &quot;. Subject: '&quot; &amp; in_strSubject &amp; &quot;'&quot;]" />
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="ui:BusinessRuleException" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+          <ActivityAction x:TypeArguments="ui:BusinessRuleException">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="ui:BusinessRuleException" Name="ex_BRE" />
+            </ActivityAction.Argument>
+            <ui:LogMessage DisplayName="Log — WARN: Business rule exception (swallowed) (LogMessage)" sap:VirtualizedContainerService.HintSize="486,25" sap2010:WorkflowViewState.IdRef="Log_WarnBRE" Level="Warn" Message="[&quot;[SendNotification] WARNING — Notification skipped (BusinessRule): &quot; &amp; ex_BRE.Message &amp; &quot;. Process will continue without notification.&quot;]" />
+          </ActivityAction>
+        </Catch>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="ex_Gen" />
+            </ActivityAction.Argument>
+            <ui:LogMessage DisplayName="Log — WARN: Send exception (swallowed) (LogMessage)" sap:VirtualizedContainerService.HintSize="486,25" sap2010:WorkflowViewState.IdRef="Log_WarnEx" Level="Warn" Message="[&quot;[SendNotification] WARNING — Notification delivery failed (&quot; &amp; ex_Gen.GetType().Name &amp; &quot;): &quot; &amp; ex_Gen.Message &amp; &quot;. Process will continue.&quot;]" />
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+    <ui:LogMessage DisplayName="Log — SendNotification Ended (LogMessage)" sap:VirtualizedContainerService.HintSize="488,166" sap2010:WorkflowViewState.IdRef="Log_End" Level="Info" Message="[&quot;[SendNotification] ══ Notification workflow ended ══&quot;]" />
+  </Sequence>
+</Activity>

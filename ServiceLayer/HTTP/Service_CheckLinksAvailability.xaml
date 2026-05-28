@@ -1,0 +1,237 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Service_CheckLinksAvailability"
+  xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities"
+  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+  xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib"
+  xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation"
+  xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation"
+  xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib"
+  xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib"
+  xmlns:ui="http://schemas.uipath.com/workflow/activities"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_DictConfig" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="out_BoolLinksOK" Type="OutArgument(x:Boolean)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>System.Net.Http</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Net.Http</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Service_CheckLinksAvailability" sap:VirtualizedContainerService.HintSize="549,1846" sap2010:WorkflowViewState.IdRef="Sequence_Root">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Boolean" Name="BoolSkipCheck" />
+      <Variable x:TypeArguments="x:Int32" Name="IntTimeoutSeconds" />
+      <Variable x:TypeArguments="scg:List(x:String)" Name="ListLinksToCheck" />
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="IntFailedCount" />
+      <Variable x:TypeArguments="x:Int32" Name="IntStatusCode" />
+      <Variable x:TypeArguments="x:String" Name="StrErrorMessage" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+
+    <Sequence DisplayName="Extract Config Values" sap2010:Annotation.AnnotationText="Reads configuration values from the input dictionary: skip flag, timeout, and comma-separated URLs." sap:VirtualizedContainerService.HintSize="452,466" sap2010:WorkflowViewState.IdRef="Seq_ExtractConfig">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <Assign DisplayName="Extract — SkipCheck Flag" sap2010:Annotation.AnnotationText="Read skip flag from config to optionally bypass link checking" sap:VirtualizedContainerService.HintSize="410,82" sap2010:WorkflowViewState.IdRef="Assign_SkipFlag">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Boolean">[BoolSkipCheck]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Boolean">[CBool(If(in_DictConfig IsNot Nothing AndAlso in_DictConfig.ContainsKey("ANAF15_SkipLinkCheck") AndAlso Not String.IsNullOrEmpty(in_DictConfig("ANAF15_SkipLinkCheck").ToString()), in_DictConfig("ANAF15_SkipLinkCheck").ToString(), "False"))]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Extract — Timeout Seconds" sap2010:Annotation.AnnotationText="Read HTTP timeout from config (default 15 seconds)" sap:VirtualizedContainerService.HintSize="410,82" sap2010:WorkflowViewState.IdRef="Assign_Timeout">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Int32">[IntTimeoutSeconds]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Int32">[If(in_DictConfig IsNot Nothing AndAlso in_DictConfig.ContainsKey("LinkCheck_TimeoutSeconds") AndAlso Not String.IsNullOrEmpty(in_DictConfig("LinkCheck_TimeoutSeconds").ToString()), CInt(in_DictConfig("LinkCheck_TimeoutSeconds").ToString()), 15)]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Extract — URLs To Check" sap2010:Annotation.AnnotationText="Parse comma-separated URLs from config into a list" sap:VirtualizedContainerService.HintSize="410,82" sap2010:WorkflowViewState.IdRef="Assign_ParseUrls">
+        <Assign.To>
+          <OutArgument x:TypeArguments="scg:List(x:String)">[ListLinksToCheck]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="scg:List(x:String)">[If(in_DictConfig IsNot Nothing AndAlso in_DictConfig.ContainsKey("LinkCheck_Urls") AndAlso Not String.IsNullOrWhiteSpace(in_DictConfig("LinkCheck_Urls").ToString()), in_DictConfig("LinkCheck_Urls").ToString().Split(New Char() {","c, ";"c}, StringSplitOptions.RemoveEmptyEntries).Select(Function(s) s.Trim()).Where(Function(s) Not String.IsNullOrEmpty(s)).ToList(), New List(Of String)())]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <Assign DisplayName="Init — Failed Count" sap2010:Annotation.AnnotationText="Initialize failure counter to zero" sap:VirtualizedContainerService.HintSize="410,82" sap2010:WorkflowViewState.IdRef="Assign_InitCount">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:Int32">[IntFailedCount]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:Int32">[0]</InArgument>
+        </Assign.Value>
+      </Assign>
+    </Sequence>
+
+    <ui:LogMessage DisplayName="Log — CheckLinks Started" sap:VirtualizedContainerService.HintSize="452,91" sap2010:WorkflowViewState.IdRef="Log_Start" Level="Info" Message='["[CheckLinks] Link availability check started. URLs: " &amp; If(ListLinksToCheck IsNot Nothing, ListLinksToCheck.Count.ToString(), "0") &amp; " | SkipCheck: " &amp; BoolSkipCheck.ToString() &amp; " | TimeoutSec: " &amp; IntTimeoutSeconds.ToString()]' />
+
+    <If Condition="[BoolSkipCheck]" DisplayName="If — Skip Check Enabled" sap2010:Annotation.AnnotationText="If skip flag is set, bypass all URL probes and return success" sap:VirtualizedContainerService.HintSize="452,200" sap2010:WorkflowViewState.IdRef="If_SkipCheck">
+      <If.Then>
+        <ui:LogMessage DisplayName="Log — SkipCheck Bypass" sap:VirtualizedContainerService.HintSize="450,91" sap2010:WorkflowViewState.IdRef="Log_Skipped" Level="Warn" Message='["[CheckLinks] ANAF15_SkipLinkCheck=True — all URL probes bypassed. out_BoolLinksOK forced True."]' />
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Seq — Probe All URLs" sap:VirtualizedContainerService.HintSize="450,200" sap2010:WorkflowViewState.IdRef="Seq_ProbeAll">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+
+          <If Condition="[ListLinksToCheck IsNot Nothing AndAlso ListLinksToCheck.Count &gt; 0]" DisplayName="If — URL List Non-Empty" sap2010:Annotation.AnnotationText="Only probe if URL list is populated from config" sap:VirtualizedContainerService.HintSize="450,200" sap2010:WorkflowViewState.IdRef="If_ListNonEmpty">
+            <If.Then>
+              <ForEach x:TypeArguments="x:String" DisplayName="ForEach — Probe Each URL" sap:VirtualizedContainerService.HintSize="434,200" sap2010:WorkflowViewState.IdRef="ForEach_Urls" Values="[ListLinksToCheck]">
+                <ActivityAction x:TypeArguments="x:String">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="x:String" Name="StrUrl" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Seq — Probe Single URL" sap:VirtualizedContainerService.HintSize="450,200" sap2010:WorkflowViewState.IdRef="Seq_CheckOneUrl">
+                    <ui:LogMessage DisplayName="Log — Probing URL" sap:VirtualizedContainerService.HintSize="450,91" sap2010:WorkflowViewState.IdRef="Log_Probing" Level="Info" Message='["[CheckLinks] → Probing: " &amp; StrUrl]' />
+
+                    <TryCatch DisplayName="TryCatch — HTTP HEAD Probe" sap2010:Annotation.AnnotationText="Send HTTP HEAD request via Invoke Code to test URL reachability without downloading body" sap:VirtualizedContainerService.HintSize="450,200" sap2010:WorkflowViewState.IdRef="TryCatch_HttpHead">
+                      <TryCatch.Try>
+                        <ui:InvokeCode ContinueOnError="{x:Null}" Code="Using client As New System.Net.Http.HttpClient()&#xA;    client.Timeout = TimeSpan.FromMilliseconds(timeoutMs)&#xA;    Dim request As New System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Head, url)&#xA;    request.Headers.TryAddWithoutValidation(&quot;User-Agent&quot;, &quot;UiPath-ANAF15-LinkCheck/1.0&quot;)&#xA;    Using response = client.Send(request)&#xA;        statusCode = CInt(response.StatusCode)&#xA;    End Using&#xA;End Using" DisplayName="Invoke Code — HTTP HEAD" sap:VirtualizedContainerService.HintSize="434,164" sap2010:WorkflowViewState.IdRef="InvokeCode_HttpHead" >
+                          <ui:InvokeCode.Arguments>
+                            <InArgument x:TypeArguments="x:String" x:Key="url">[StrUrl]</InArgument>
+                            <InArgument x:TypeArguments="x:Int32" x:Key="timeoutMs">[IntTimeoutSeconds * 1000]</InArgument>
+                            <OutArgument x:TypeArguments="x:Int32" x:Key="statusCode">[IntStatusCode]</OutArgument>
+                          </ui:InvokeCode.Arguments>
+                        </ui:InvokeCode>
+                      </TryCatch.Try>
+                      <TryCatch.Catches>
+                        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch_HttpException">
+                          <ActivityAction x:TypeArguments="s:Exception">
+                            <ActivityAction.Argument>
+                              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                            </ActivityAction.Argument>
+                            <Sequence DisplayName="Seq — Handle HTTP Exception" sap:VirtualizedContainerService.HintSize="450,150" sap2010:WorkflowViewState.IdRef="Seq_CatchHttp">
+                              <Assign DisplayName="Set Status -1 On Error" sap:VirtualizedContainerService.HintSize="450,82" sap2010:WorkflowViewState.IdRef="Assign_StatusError">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:Int32">[IntStatusCode]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:Int32">[-1]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <Assign DisplayName="Set Error Message" sap:VirtualizedContainerService.HintSize="450,82" sap2010:WorkflowViewState.IdRef="Assign_ErrorMsg">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:String">[StrErrorMessage]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:String">[exception.Message]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                            </Sequence>
+                          </ActivityAction>
+                        </Catch>
+                      </TryCatch.Catches>
+                    </TryCatch>
+
+                    <If Condition="[IntStatusCode &lt; 200 OrElse IntStatusCode &gt;= 400]" DisplayName="If — URL Failed" sap2010:Annotation.AnnotationText="Increment failure counter if status is outside 200-399 range" sap:VirtualizedContainerService.HintSize="450,200" sap2010:WorkflowViewState.IdRef="If_AddFailed">
+                      <If.Then>
+                        <Assign DisplayName="Increment Failed Count" sap:VirtualizedContainerService.HintSize="450,82" sap2010:WorkflowViewState.IdRef="Assign_IncFailed">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Int32">[IntFailedCount]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Int32">[IntFailedCount + 1]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                      </If.Then>
+                    </If>
+
+                    <If Condition="[IntStatusCode &gt;= 200 AndAlso IntStatusCode &lt; 400]" DisplayName="If — URL Result" sap2010:Annotation.AnnotationText="Log reachable or unreachable result per URL" sap:VirtualizedContainerService.HintSize="450,200" sap2010:WorkflowViewState.IdRef="If_UrlResult">
+                      <If.Then>
+                        <ui:LogMessage DisplayName="Log — URL Reachable" sap:VirtualizedContainerService.HintSize="450,91" sap2010:WorkflowViewState.IdRef="Log_UrlOk" Level="Info" Message='["[CheckLinks] OK (" &amp; IntStatusCode.ToString() &amp; "): " &amp; StrUrl]' />
+                      </If.Then>
+                      <If.Else>
+                        <ui:LogMessage DisplayName="Log — URL Failed" sap:VirtualizedContainerService.HintSize="450,91" sap2010:WorkflowViewState.IdRef="Log_UrlFailed" Level="Warn" Message='["[CheckLinks] FAIL (HTTP " &amp; IntStatusCode.ToString() &amp; "): " &amp; StrUrl &amp; If(String.IsNullOrEmpty(StrErrorMessage), "", " -- " &amp; StrErrorMessage)]' />
+                      </If.Else>
+                    </If>
+                  </Sequence>
+                </ActivityAction>
+              </ForEach>
+            </If.Then>
+            <If.Else>
+              <ui:LogMessage DisplayName="Log — URL List Empty" sap:VirtualizedContainerService.HintSize="450,91" sap2010:WorkflowViewState.IdRef="Log_EmptyList" Level="Warn" Message='["[CheckLinks] ListLinksToCheck is null or empty (config key LinkCheck_Urls not set) — returning out_BoolLinksOK=True."]' />
+            </If.Else>
+          </If>
+        </Sequence>
+      </If.Else>
+    </If>
+
+    <Assign DisplayName="Set Output Result" sap2010:Annotation.AnnotationText="Set output based on whether any URLs failed (zero failures = success)" sap:VirtualizedContainerService.HintSize="452,82" sap2010:WorkflowViewState.IdRef="Assign_Result">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[out_BoolLinksOK]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[IntFailedCount = 0]</InArgument>
+      </Assign.Value>
+    </Assign>
+
+    <If Condition="[IntFailedCount &gt; 0]" DisplayName="If — Any URL Failures" sap2010:Annotation.AnnotationText="Warn if any URLs were unreachable" sap:VirtualizedContainerService.HintSize="452,200" sap2010:WorkflowViewState.IdRef="If_AnyFailures">
+      <If.Then>
+        <ui:LogMessage DisplayName="Log — Unreachable URLs Warning" sap:VirtualizedContainerService.HintSize="450,91" sap2010:WorkflowViewState.IdRef="Log_WarnFailed" Level="Warn" Message='["[CheckLinks] WARNING: " &amp; IntFailedCount.ToString() &amp; " URL(s) unreachable. Caller decides whether to abort or continue."]' />
+      </If.Then>
+    </If>
+
+    <ui:LogMessage DisplayName="Log — CheckLinks Ended" sap:VirtualizedContainerService.HintSize="452,91" sap2010:WorkflowViewState.IdRef="Log_End" Level="Info" Message='["[CheckLinks] Check complete. out_BoolLinksOK: " &amp; out_BoolLinksOK.ToString() &amp; " | Failed: " &amp; IntFailedCount.ToString() &amp; "/" &amp; If(ListLinksToCheck IsNot Nothing, ListLinksToCheck.Count.ToString(), "0")]' />
+  </Sequence>
+</Activity>

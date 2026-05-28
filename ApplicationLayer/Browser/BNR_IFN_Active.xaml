@@ -1,0 +1,172 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="BNR_IFN_Active" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd2="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="out_dtActive_CAR" Type="OutArgument(sd:DataTable)" />
+    <x:Property Name="in_url" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>BNR_IFN_Active_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.ExtractData</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="BNR_IFN_Active" sap:VirtualizedContainerService.HintSize="974,594.6566666666666" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="[UiPath.UIAutomationNext.Enums.NAppCloseMode.Always]" DisplayName="Chrome Autoritatea de Supraveghere Financiară" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="452,511" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" IsIncognito="True" OpenMode="[UiPath.UIAutomationNext.Enums.NAppOpenMode.Always]" ScopeGuid="9bdb3b72-f617-4836-a33b-9d9a59a40ee5" Timeout="120" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,317" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Delay Duration="00:00:05" sap:VirtualizedContainerService.HintSize="416,123" sap2010:WorkflowViewState.IdRef="Delay_1" />
+            <uix:NExtractDataGeneric x:TypeArguments="sd:DataTable" ContinueOnError="True" DisplayName="Extract Table Data" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Table' AddCvHeader='true' IsScrollEnabled='false'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Înscrierea în Registrul de Evidență Număr' ReferenceIdx='0' Name='Număr'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Înscrierea în Registrul de Evidență Data' ReferenceIdx='1' Name='Data'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Denumirea Instituției Financiare Nebancare' ReferenceIdx='2' Name='Denumirea Instituției Financiare Nebancare'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Adresa sediului social' ReferenceIdx='3' Name='Adresa sediului social'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Cod unic de înregistrare' ReferenceIdx='4' Name='Cod unic de înregistrare'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Înscrierea în Registrul Asociațiilor și fundațiilor Număr' ReferenceIdx='5' Name='Înscrierea în Registrul Asociațiilor și fundațiilor Număr'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Observații' ReferenceIdx='6' Name='Observații'&gt;&#xA;&#x9;&#x9;&lt;IsValidName&gt;true&lt;/IsValidName&gt;&#xA;&#x9;&#x9;&lt;ValidationErrorMessage /&gt;&#xA;&#x9;&#x9;&lt;IsExtra&gt;false&lt;/IsExtra&gt;&#xA;&#x9;&#x9;&lt;CanExtractSimilar&gt;false&lt;/CanExtractSimilar&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract-table get_columns_name='1' get_empty_columns='1' columns_name_source='Longest'&gt;&lt;column name='Înscrierea în Registrul de Evidență Număr' attr='fulltext' /&gt;&lt;column name='Înscrierea în Registrul de Evidență Data' attr='fulltext' /&gt;&lt;column name='Denumirea Instituției Financiare Nebancare' attr='fulltext' /&gt;&lt;column name='Adresa sediului social' attr='fulltext' /&gt;&lt;column name='Cod unic de înregistrare' attr='fulltext' /&gt;&lt;column name='Înscrierea în Registrul Asociațiilor și fundațiilor Număr' attr='fulltext' /&gt;&lt;column name='Observații' attr='fulltext' /&gt;&lt;/extract-table&gt;" ExtractedData="[out_dtActive_CAR]" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,134" sap2010:WorkflowViewState.IdRef="NExtractDataGeneric`1_3" LimitExtractionTo="None" MaximumResults="0" ScopeIdentifier="9bdb3b72-f617-4836-a33b-9d9a59a40ee5" Version="V5">
+              <uix:NExtractDataGeneric.Target>
+                <uix:TargetAnchorable BrowserURL="https://www.bnr.ro/24428-registrul-evidenta-ifn-active#IFN_RE_A_2" DesignTimeRectangle="109, 311, 1682, 270280" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='TABLE' /&gt;" Guid="5f3af10c-5209-491e-aea3-8f5dfa2048b3" InformativeScreenshot="f7d5a07423e41e4956cf5fe849439d8e.jpg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='BNR Registrul instituțiilor financiare nebancare - registrul de evidență - partea I - active' /&gt;" SearchSteps="Selector" Version="V6" WaitForReadyArgument="Interactive" />
+              </uix:NExtractDataGeneric.Target>
+            </uix:NExtractDataGeneric>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.DialogHandling>
+        <uix:DialogHandling DismissConfirms="True" DismissPrompts="True">
+          <uix:DialogHandling.PromptDialogResponseText>
+            <InArgument x:TypeArguments="x:String" />
+          </uix:DialogHandling.PromptDialogResponseText>
+        </uix:DialogHandling>
+      </uix:NApplicationCard.DialogHandling>
+      <uix:NApplicationCard.OCREngine>
+        <ActivityFunc x:TypeArguments="sd1:Image, scg:IEnumerable(scg:KeyValuePair(sd2:Rectangle, x:String))">
+          <ActivityFunc.Argument>
+            <DelegateInArgument x:TypeArguments="sd1:Image" Name="Image" />
+          </ActivityFunc.Argument>
+        </ActivityFunc>
+      </uix:NApplicationCard.OCREngine>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-9, -9, 1938, 1038" BrowserType="Chrome" IconBase64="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" InformativeScreenshot="b58785da90f7f79db84c8491601078b3.jpg" Selector="&lt;html app='chrome.exe' /&gt;" Url="[in_url]" Version="V2">
+          <uix:TargetApp.Arguments>
+            <InArgument x:TypeArguments="x:String" />
+          </uix:TargetApp.Arguments>
+          <uix:TargetApp.WorkingDirectory>
+            <InArgument x:TypeArguments="x:String" />
+          </uix:TargetApp.WorkingDirectory>
+        </uix:TargetApp>
+      </uix:NApplicationCard.TargetApp>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </uix:NApplicationCard>
+  </Sequence>
+</Activity>

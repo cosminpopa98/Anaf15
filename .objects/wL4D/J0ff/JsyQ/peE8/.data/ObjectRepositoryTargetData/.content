@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="6eU59zv2PEKfuULy7RIMJQ" Reference="v5azIUyBXEyi9dDb5OaNQw/peE8w73t80mwjcX-sPwHGQ" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="asfromania.ro/app.php/ro/a/1829/entit%C4%83%C8%9Bi-autorizate-de-asf-%28registrul-public-siif%29" DesignTimeRectangle="871, 671, 179, 17" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl id='blockrandom' tag='IFRAME' /&gt;&lt;webctrl aaname='Entităţi radiate din registru' innertext='Entităţi radiate din registru' /&gt;" Guid="eb4f522d-f421-40a6-ba50-7769910aa628" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Autoritatea de Supraveghere Financiară - Entități autorizate de ASF (Registrul public SIIF)' /&gt;" SearchSteps="Selector" Version="V6">
+      <imageRef attrName="InformativeScreenshot" originalValue="b6d0b92e8475fafbd0451c58140b0e83.jpg" xmlns="">0Bp-Gbdb3QEKfQK3Dz4TrMA</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">Click</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

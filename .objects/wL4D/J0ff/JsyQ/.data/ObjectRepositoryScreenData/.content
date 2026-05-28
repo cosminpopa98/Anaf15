@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryScreenData ContentHash="bQEAAxBjWkm_KSHB4Y3XfA" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:p="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryScreenData.Data>
+    <TargetApp x:Key="TargetApp" Area="-9, -9, 1938, 1038" BrowserType="Chrome" IconBase64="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" Selector="&lt;html app='chrome.exe' /&gt;" Url="[in_url]" Version="V2">
+      <TargetApp.Arguments>
+        <p:InArgument x:TypeArguments="x:String" />
+      </TargetApp.Arguments>
+      <TargetApp.WorkingDirectory>
+        <p:InArgument x:TypeArguments="x:String" />
+      </TargetApp.WorkingDirectory>
+      <imageRef attrName="InformativeScreenshot" originalValue="b58785da90f7f79db84c8491601078b3.jpg" xmlns="">b58785da90f7f79db84c8491601078b3.jpg</imageRef>
+    </TargetApp>
+    <scg:List x:TypeArguments="ObjectRepositoryVariableData" x:Key="Variables" Capacity="1">
+      <ObjectRepositoryVariableData DefaultValue="https://data.asfromania.ro/registru/lista.php?sect=35&amp;lng=1" IsVariable="False" Name="in_url" />
+    </scg:List>
+  </ObjectRepositoryScreenData.Data>
+</ObjectRepositoryScreenData>

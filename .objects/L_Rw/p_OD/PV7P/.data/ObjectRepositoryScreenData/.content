@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryScreenData ContentHash="OaCFzZ5et0-5BD_22z1zLA" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryScreenData.Data>
+    <TargetApp x:Key="TargetApp" Area="0, 0, 0, 0" Selector="&lt;html app='chrome.exe' title='Autoritatea de Supraveghere Financiară - Entități autorizate de ASF (Registrul public SIIF)' /&gt;" Url="asfromania.ro/app.php/ro/a/1829/entit%C4%83%C8%9Bi-autorizate-de-asf-%28registrul-public-siif%29" />
+  </ObjectRepositoryScreenData.Data>
+</ObjectRepositoryScreenData>

@@ -1,0 +1,23 @@
+# --- UiPath specific (recursive for all subprojects) ---
+**/.local/
+**/.debug/
+**/.screenshots/
+**/.tmh/
+**/Exceptions_Screenshots/
+
+# --- Data & Documentation (recursive) ---
+**/Documentation/
+**/Data/Input/
+**/Data/Output/
+**/Data/Temp/
+
+# --- Testing & Logging (recursive) ---
+**/Tests/RunAllTests.xaml
+**/Tests/RunAllTests_Logging.xaml
+**/Tests/TestLog.txt
+**/Tests/Tests.xlsx
+
+# --- System & IDE files ---
+.DS_Store
+Thumbs.db
+**/*.tmp

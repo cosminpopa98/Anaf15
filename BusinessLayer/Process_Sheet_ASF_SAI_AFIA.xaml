@@ -1,0 +1,393 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Process_Sheet_ASF_SAI_AFIA" this:Process_Sheet_ASF_SAI_AFIA.in_SheetName="3_SAI_AFIA" this:Process_Sheet_ASF_SAI_AFIA.in_strExcelFilePath="C:\Users\cosmin.popa\OneDrive - UiPath\Documents\UiPath\BlankProcess\Data\Input\Registrul potentialelor  institutii financiare raportoare(fost POPULATIA INSTITUTIILOR FINANCIARE)- 31.03.2026 (1).xlsx" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_SheetName" Type="InArgument(x:String)" />
+    <x:Property Name="in_strExcelFilePath" Type="InArgument(x:String)" />
+    <x:Property Name="io_dict_ASF_SAI_AFIA" Type="InOutArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="in_dictConfig" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldCollapseAll">False</x:Boolean>
+      <x:Boolean x:Key="ShouldExpandAll">True</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence DisplayName="Process_Sheet — 3_SAI_AFIA (ASF)" sap:VirtualizedContainerService.HintSize="953,2383" sap2010:WorkflowViewState.IdRef="Sequence_Root">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_3AFIA" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_AFIA" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_AFIAA" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_AFIAI" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_AFIASMD" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_AFIASMS" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_AFIATTD" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_AFIATTS" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_SAI" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Radiate_SAIR" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Radiate_SAIM" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Radiate_SSAM" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Radiate_SSAT" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Radiate_IIF" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtFooter" />
+      <Variable x:TypeArguments="x:String" Name="lastRowIDX" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log — Process_Sheet_ASF_SAI_AFIA Start" sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="Log_Start" Level="Info" Message="[&quot;[ASF/3_SAI_AFIA] STARTED — reading existing data, scraping ASF SAI/AFIA lists, comparing and colour-coding.&quot;]" />
+    <Assign DisplayName="Assing out_Config (initialization)" sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[io_dict_ASF_SAI_AFIA]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[New Dictionary(of String, String)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Excel_ReadSheetData - Invoke Workflow File (ApplicationLayer\Excel\Excel_ReadSheetData.xaml)" sap:VirtualizedContainerService.HintSize="450,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="ApplicationLayer\Excel\Excel_ReadSheetData.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_lastRowIDX">[lastRowIDX]</OutArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dtFooter">[dtFooter]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strExcelPath">[in_strExcelFilePath]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strSheetName">[in_SheetName]</InArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dtData">[dt_3AFIA]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ASF_ExportSAI - Invoke Workflow File (ApplicationLayer\Browser\ASF_ExportSAI.xaml)" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="ApplicationLayer\Browser\ASF_ExportSAI.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_AFIA">[dt_AFIA]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_url">[in_dictConfig("ASF_SAI_AFIA_Sect38_URL").ToString()]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ASF_ExportSAI - Invoke Workflow File (ApplicationLayer\Browser\ASF_ExportSAI.xaml)" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" UnSafe="False" WorkflowFileName="ApplicationLayer\Browser\ASF_ExportSAI.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_AFIA">[dt_AFIAA]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_url">[in_dictConfig("ASF_SAI_AFIA_Sect3801_URL").ToString()]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ASF_ExportSAI - Invoke Workflow File (ApplicationLayer\Browser\ASF_ExportSAI.xaml)" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_7" UnSafe="False" WorkflowFileName="ApplicationLayer\Browser\ASF_ExportSAI.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_AFIA">[dt_AFIAI]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_url">[in_dictConfig("ASF_SAI_AFIA_Sect3802_URL").ToString()]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ASF_ExportSAI - Invoke Workflow File (ApplicationLayer\Browser\ASF_ExportSAI.xaml)" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_8" UnSafe="False" WorkflowFileName="ApplicationLayer\Browser\ASF_ExportSAI.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_AFIA">[dt_AFIASMD]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_url">[in_dictConfig("ASF_SAI_AFIA_Sect3803_URL").ToString()]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ASF_ExportSAI - Invoke Workflow File (ApplicationLayer\Browser\ASF_ExportSAI.xaml)" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_9" UnSafe="False" WorkflowFileName="ApplicationLayer\Browser\ASF_ExportSAI.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_AFIA">[dt_AFIASMS]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_url">[in_dictConfig("ASF_SAI_AFIA_Sect3804_URL").ToString()]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ASF_ExportSAI - AFIATTS" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_11" UnSafe="False" WorkflowFileName="ApplicationLayer\Browser\ASF_ExportSAI.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_AFIA">[dt_AFIATTS]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_url">[in_dictConfig("ASF_SAI_AFIA_Sect3806_URL").ToString()]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ASF_ExportSAI - SAI" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_12" UnSafe="False" WorkflowFileName="ApplicationLayer\Browser\ASF_ExportSAI.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_AFIA">[dt_SAI]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_url">[in_dictConfig("ASF_SAI_AFIA_Sect35_URL").ToString()]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ASF_ExportSAI - AFIATTD" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_AFIATTD" UnSafe="False" WorkflowFileName="ApplicationLayer\Browser\ASF_ExportSAI.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_AFIA">[dt_AFIATTD]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_url">[in_dictConfig("ASF_SAI_AFIA_Sect3805_URL").ToString()]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ASF_ExportSAI - Radiate SAIR" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_SAIR" UnSafe="False" WorkflowFileName="ApplicationLayer\Browser\ASF_ExportSAI.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_AFIA">[dt_Radiate_SAIR]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_url">[in_dictConfig("ASF_SAI_AFIA_Sect3501_URL").ToString()]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ASF_ExportSAI - Radiate SAIM" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_SAIM" UnSafe="False" WorkflowFileName="ApplicationLayer\Browser\ASF_ExportSAI.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_AFIA">[dt_Radiate_SAIM]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_url">[in_dictConfig("ASF_SAI_AFIA_Sect3502_URL").ToString()]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ASF_ExportSAI - Radiate SSAM" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_SSAM" UnSafe="False" WorkflowFileName="ApplicationLayer\Browser\ASF_ExportSAI.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_AFIA">[dt_Radiate_SSAM]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_url">[in_dictConfig("ASF_SAI_AFIA_Sect3503_URL").ToString()]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ASF_ExportSAI - Radiate SSAT" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_SSAT" UnSafe="False" WorkflowFileName="ApplicationLayer\Browser\ASF_ExportSAI.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_AFIA">[dt_Radiate_SSAT]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_url">[in_dictConfig("ASF_SAI_AFIA_Sect3504_URL").ToString()]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ASF_ExportSAI - Radiate IIF" sap:VirtualizedContainerService.HintSize="450,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_IIF" UnSafe="False" WorkflowFileName="ApplicationLayer\Browser\ASF_ExportSAI_Radiate.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_AFIA">[dt_Radiate_IIF]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_url">[in_dictConfig("ASF_SAI_AFIA_Radiate_IIF_URL").ToString()]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:MergeDataTable Destination="[dt_AFIA]" DisplayName="Merge dt_AFIAA into active" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Merge_AFIAA" MissingSchemaAction="Add" Source="[dt_AFIAA]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:MergeDataTable>
+    <ui:MergeDataTable Destination="[dt_AFIA]" DisplayName="Merge dt_AFIAA2 into active" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Merge_AFIAA2" MissingSchemaAction="Add" Source="[dt_AFIAI]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:MergeDataTable>
+    <ui:MergeDataTable Destination="[dt_AFIA]" DisplayName="Merge dt_AFIASMD into active" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Merge_AFIASMD" MissingSchemaAction="Add" Source="[dt_AFIASMD]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:MergeDataTable>
+    <ui:MergeDataTable Destination="[dt_AFIA]" DisplayName="Merge dt_AFIASMS into active" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Merge_AFIASMS" MissingSchemaAction="Add" Source="[dt_AFIASMS]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:MergeDataTable>
+    <ui:MergeDataTable Destination="[dt_AFIA]" DisplayName="Merge dt_AFIATTD into active" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Merge_AFIATTD" MissingSchemaAction="Add" Source="[dt_AFIATTD]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:MergeDataTable>
+    <ui:MergeDataTable Destination="[dt_AFIA]" DisplayName="Merge dt_AFIATTS into active" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Merge_AFIATTS" MissingSchemaAction="Add" Source="[dt_AFIATTS]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:MergeDataTable>
+    <ui:MergeDataTable Destination="[dt_AFIA]" DisplayName="Merge dt_SAI into active" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Merge_SAI" MissingSchemaAction="Add" Source="[dt_SAI]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:MergeDataTable>
+    <ui:MergeDataTable Destination="[dt_Radiate_SAIR]" DisplayName="Merge dt_Radiate_SAIM into radiate" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Merge_SAIM" MissingSchemaAction="Add" Source="[dt_Radiate_SAIM]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:MergeDataTable>
+    <ui:MergeDataTable Destination="[dt_Radiate_SAIR]" DisplayName="Merge dt_Radiate_SSAM into radiate" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Merge_SSAM" MissingSchemaAction="Add" Source="[dt_Radiate_SSAM]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:MergeDataTable>
+    <ui:MergeDataTable Destination="[dt_Radiate_SAIR]" DisplayName="Merge dt_Radiate_SSAT into radiate" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Merge_SSAT" MissingSchemaAction="Add" Source="[dt_Radiate_SSAT]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:MergeDataTable>
+    <ui:MergeDataTable Destination="[dt_Radiate_SAIR]" DisplayName="Merge dt_Radiate_IIF into radiate" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Merge_IIF" MissingSchemaAction="Add" Source="[dt_Radiate_IIF]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:MergeDataTable>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Data_Compare_ASF_SAI_AFIA - Invoke Workflow File (DataLayer\Data_Compare_ASF_SAI_AFIA.xaml)" sap:VirtualizedContainerService.HintSize="450,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="DataLayer\Data_Compare_ASF_SAI_AFIA.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_SheetName">[in_SheetName]</InArgument>
+        <InOutArgument x:TypeArguments="x:String" x:Key="io_lastRowIDX">[lastRowIDX]</InOutArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_config">[in_dictConfig]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtRadiate">[dt_Radiate_SAIR]</InArgument>
+        <InOutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="io_dict_ASF_SAI_AFIA">[io_dict_ASF_SAI_AFIA]</InOutArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtMaster">[dt_3AFIA]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtCurrentYear">[dt_AFIA]</InArgument>
+        <InArgument x:TypeArguments="x:Int32" x:Key="in_intCurrentYear">2026</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Excel_ApplyCellColors" sap:VirtualizedContainerService.HintSize="450,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_Colors" UnSafe="False" WorkflowFileName="ApplicationLayer\Excel\Excel_ApplyCellColors.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtFooter">[dtFooter]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strExcelPath">[in_strExcelFilePath]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strSheetName">[in_SheetName]</InArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_dict_CuiColors">[io_dict_ASF_SAI_AFIA]</InArgument>
+        <InArgument x:TypeArguments="x:Boolean" x:Key="in_boolDryRun">False</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtCurrentYearData">[dt_AFIA]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+  </Sequence>
+</Activity>

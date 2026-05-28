@@ -1,0 +1,284 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Process_Sheet_ASF_SSIF" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="io_dict_ASF_SSIF" Type="OutArgument(scg:Dictionary(x:String, x:String))" />
+    <x:Property Name="in_SheetName" Type="InArgument(x:String)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="in_strExcelFilePath" Type="InArgument(x:String)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>UiPath.Excel.Activities.Business</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>System.Numerics</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Process_Sheet — 4_SSIF_SFIM+CUSTODIE+8DC (ASF)" sap:VirtualizedContainerService.HintSize="953,2517" sap2010:WorkflowViewState.IdRef="Sequence_Root">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_4SSIF" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_SSIF" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_SFIM" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_INCR" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_SICM" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_RadiateIIF" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_AllActive" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtFooter" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_EPSA" />
+      <Variable x:TypeArguments="x:String" Name="lastRowIDX" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log — Process_Sheet_ASF_SSIF Start" sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="Log_Stub" Level="Info" Message="[&quot;[ASF/4_SSIF_SFIM+CUSTODIE+8DC] STARTED — reading sheet and scraping ASF data&quot;]" />
+    <Assign DisplayName="Init Output Dictionary" sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[io_dict_ASF_SSIF]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[New Dictionary(of String, String)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Excel_ReadSheetData" sap:VirtualizedContainerService.HintSize="450,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="ApplicationLayer\Excel\Excel_ReadSheetData.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_lastRowIDX">[lastRowIDX]</OutArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dtFooter">[dtFooter]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strExcelPath">[in_strExcelFilePath]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strSheetName">[in_SheetName]</InArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dtData">[dt_4SSIF]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:LogMessage DisplayName="Log — Process_Sheet_ASF_SSIF Start" sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;[ASF/4_SSIF] STARTED — reading existing data, scraping ASF SSIF/SFIM/CUSTODIE/8DC/INCR/SICM/Radiate lists, comparing and colour-coding.&quot;]" />
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ASF_ExportSAI — EPSA" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="ApplicationLayer\Browser\ASF_ExportSAI.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_AFIA">[dt_EPSA]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_url">[in_Config("ASF_SSIF_Sect31_URL").ToString()]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ASF_ExportSAI — SSIF" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Invoke_SSIF_1" UnSafe="False" WorkflowFileName="ApplicationLayer\Browser\ASF_ExportSAI.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_AFIA">[dt_SSIF]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_url">[in_Config("ASF_SSIF_Sect3101_URL").ToString()]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ASF_ExportSAI — SFIM" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Invoke_SSIF_2" UnSafe="False" WorkflowFileName="ApplicationLayer\Browser\ASF_ExportSAI.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_AFIA">[dt_SFIM]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_url">[in_Config("ASF_SSIF_Sect3104_URL").ToString()]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ASF_ExportSAI — INCR" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Invoke_SSIF_5" UnSafe="False" WorkflowFileName="ApplicationLayer\Browser\ASF_ExportSAI.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_AFIA">[dt_INCR]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_url">[in_Config("ASF_SSIF_Sect3120_URL").ToString()]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ASF_ExportSAI — SICM" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Invoke_SSIF_6" UnSafe="False" WorkflowFileName="ApplicationLayer\Browser\ASF_ExportSAI.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_AFIA">[dt_SICM]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_url">[in_Config("ASF_SSIF_Sect3107_URL").ToString()]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="ASF_ExportSAI — Radiate IIF" sap:VirtualizedContainerService.HintSize="450,177" sap2010:WorkflowViewState.IdRef="Invoke_SSIF_7" UnSafe="False" WorkflowFileName="ApplicationLayer\Browser\ASF_ExportSAI_Radiate.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_AFIA">[dt_RadiateIIF]</OutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_url">[in_Config("ASF_SSIF_Radiate_URL").ToString()]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:LogMessage DisplayName="Log — Merge Active Tables" sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="LogMessage_Merge" Level="Info" Message="[&quot;[ASF/4_SSIF] Merging all active sub-category tables into dt_AllActive&quot;]" />
+    <Assign DisplayName="Init dt_AllActive" sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="Assign_InitAllActive">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataTable">[dt_AllActive]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataTable">[dt_SSIF.Clone()]</InArgument>
+      </Assign.Value>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </Assign>
+    <ui:MergeDataTable Destination="[dt_AllActive]" DisplayName="Merge SSIF" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Merge_SSIF" MissingSchemaAction="Add" Source="[dt_SSIF]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:MergeDataTable>
+    <ui:MergeDataTable Destination="[dt_AllActive]" DisplayName="Merge SFIM" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Merge_SFIM" MissingSchemaAction="Add" Source="[dt_SFIM]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:MergeDataTable>
+    <ui:MergeDataTable Destination="[dt_AllActive]" DisplayName="Merge INCR" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Merge_INCR" MissingSchemaAction="Add" Source="[dt_INCR]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:MergeDataTable>
+    <ui:MergeDataTable Destination="[dt_AllActive]" DisplayName="Merge SICM" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Merge_SICM" MissingSchemaAction="Add" Source="[dt_SICM]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:MergeDataTable>
+    <ui:MergeDataTable Destination="[dt_AllActive]" DisplayName="Merge SICM" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="MergeDataTable_1" MissingSchemaAction="Add" Source="[dt_EPSA]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:MergeDataTable>
+    <ui:LogMessage DisplayName="Log — Merged Rows" sap:VirtualizedContainerService.HintSize="450,175" sap2010:WorkflowViewState.IdRef="LogMessage_MergedRows" Level="Info" Message="[&quot;[ASF/4_SSIF] Total active rows merged: &quot; &amp; If(dt_AllActive IsNot Nothing, dt_AllActive.Rows.Count.ToString(), &quot;0&quot;) &amp; &quot; | Radiate rows: &quot; &amp; If(dt_RadiateIIF IsNot Nothing, dt_RadiateIIF.Rows.Count.ToString(), &quot;0&quot;)]" />
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Data_Compare_ASF_SSIF" sap:VirtualizedContainerService.HintSize="450,177" sap2010:WorkflowViewState.IdRef="Invoke_SSIF_Compare" UnSafe="False" WorkflowFileName="DataLayer\Data_Compare_ASF_SSIF.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_SheetName">[in_SheetName]</InArgument>
+        <InOutArgument x:TypeArguments="x:String" x:Key="io_lastRowIDX">[lastRowIDX]</InOutArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_config">[in_Config]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtRadiate">[dt_RadiateIIF]</InArgument>
+        <InOutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="io_dict_ASF_SSIF">[io_dict_ASF_SSIF]</InOutArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtMaster">[dt_4SSIF]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtCurrentYear">[dt_AllActive]</InArgument>
+        <InArgument x:TypeArguments="x:Int32" x:Key="in_intCurrentYear">[DateTime.Now.Year]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Excel_ApplyCellColors" sap:VirtualizedContainerService.HintSize="450,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="ApplicationLayer\Excel\Excel_ApplyCellColors.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtFooter">[dtFooter]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strExcelPath">[in_strExcelFilePath]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_strSheetName">[in_SheetName]</InArgument>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="in_dict_CuiColors">[io_dict_ASF_SSIF]</InArgument>
+        <InArgument x:TypeArguments="x:Boolean" x:Key="in_boolDryRun">False</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtCurrentYearData">[dt_AllActive]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:LogMessage DisplayName="Log — Process_Sheet_ASF_SSIF Done" sap:VirtualizedContainerService.HintSize="450,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;[ASF/4_SSIF_SFIM+CUSTODIE+8DC] COMPLETED — rows processed: &quot; &amp; If(dt_4SSIF IsNot Nothing, dt_4SSIF.Rows.Count.ToString(), &quot;0&quot;)]" />
+  </Sequence>
+</Activity>

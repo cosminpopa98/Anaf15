@@ -1,0 +1,124 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Excel_RecalculateAndCleanup" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="io_dtSheet" Type="InOutArgument(sd:DataTable)" />
+    <x:Property Name="in_intCurrentYear" Type="InArgument(x:Int32)" />
+    <x:Property Name="in_dict_CuiColors" Type="InArgument(scg:Dictionary(x:String, x:String))" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Excel_RecalculateAndCleanup" sap:VirtualizedContainerService.HintSize="450,800" sap2010:WorkflowViewState.IdRef="Sequence_Root">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Int32" Name="int_nrCrt" />
+      <Variable x:TypeArguments="x:Int32" Name="int_cuiColIdx" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log — Start" sap:VirtualizedContainerService.HintSize="388,175" sap2010:WorkflowViewState.IdRef="Log_Start" Level="Info" Message="[&quot;[Excel_RecalculateAndCleanup] Start — Rows: &quot; &amp; io_dtSheet.Rows.Count.ToString() &amp; &quot; | Year: &quot; &amp; in_intCurrentYear.ToString()]" />
+    <Assign DisplayName="Find CUI column" sap:VirtualizedContainerService.HintSize="388,175" sap2010:WorkflowViewState.IdRef="Assign_CuiIdx">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Int32">[int_cuiColIdx]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Int32">[If(io_dtSheet IsNot Nothing AndAlso io_dtSheet.Columns.Contains("CUI"), io_dtSheet.Columns.IndexOf("CUI"), -1)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Init counter" sap:VirtualizedContainerService.HintSize="388,175" sap2010:WorkflowViewState.IdRef="Assign_Init">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Int32">[int_nrCrt]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Int32">[1]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[io_dtSheet]" DisplayName="For Each Row — Recalc NR. CRT" sap:VirtualizedContainerService.HintSize="388,400" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+      <ui:ForEachRow.Body>
+        <ActivityAction x:TypeArguments="sd:DataRow">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="304,220" sap2010:WorkflowViewState.IdRef="Seq_Body">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <If Condition="[int_cuiColIdx &gt;= 0 AndAlso Not IsDBNull(CurrentRow(int_cuiColIdx)) AndAlso Not String.IsNullOrWhiteSpace(CurrentRow(int_cuiColIdx).ToString())]" DisplayName="If Row Has CUI" sap:VirtualizedContainerService.HintSize="270,140" sap2010:WorkflowViewState.IdRef="If_HasCui">
+              <If.Then>
+                <Sequence DisplayName="Then — Active row, recalc NR" sap:VirtualizedContainerService.HintSize="200,105" sap2010:WorkflowViewState.IdRef="Seq_Recalc">
+                  <Assign DisplayName="Set NR. CRT" sap:VirtualizedContainerService.HintSize="166,85" sap2010:WorkflowViewState.IdRef="Assign_NrCrt">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[CurrentRow(0)]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Int32">[int_nrCrt]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="Else — Empty row, clear NR" sap:VirtualizedContainerService.HintSize="200,105" sap2010:WorkflowViewState.IdRef="Seq_Clear">
+                  <Assign DisplayName="Clear NR. CRT" sap:VirtualizedContainerService.HintSize="166,85" sap2010:WorkflowViewState.IdRef="Assign_Clear">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Object">[CurrentRow(0)]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Object">[DBNull.Value]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Sequence>
+              </If.Else>
+            </If>
+            <Assign DisplayName="Increment counter" sap:VirtualizedContainerService.HintSize="270,85" sap2010:WorkflowViewState.IdRef="Assign_Incr">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Int32">[int_nrCrt]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Int32">[int_nrCrt + 1]</InArgument>
+              </Assign.Value>
+            </Assign>
+          </Sequence>
+        </ActivityAction>
+      </ui:ForEachRow.Body>
+    </ui:ForEachRow>
+    <ui:LogMessage DisplayName="Log — Done" sap:VirtualizedContainerService.HintSize="388,166" sap2010:WorkflowViewState.IdRef="Log_Done" Level="Info" Message="[&quot;[Excel_RecalculateAndCleanup] Done — Final rows: &quot; &amp; io_dtSheet.Rows.Count.ToString()]" />
+  </Sequence>
+</Activity>

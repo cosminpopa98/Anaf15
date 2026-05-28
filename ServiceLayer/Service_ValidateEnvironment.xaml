@@ -1,0 +1,412 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Service_ValidateEnvironment" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_DictConfig" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="out_IsValidationPassed" Type="OutArgument(x:Boolean)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.IO.Compression</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Numerics</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.IO.Compression</AssemblyReference>
+      <AssemblyReference>System.IO.Compression.ZipFile</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Service_ValidateEnvironment" sap:VirtualizedContainerService.HintSize="1095,7393" sap2010:WorkflowViewState.IdRef="Sequence_Root">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="scg:List(x:String)" Name="ListErrors" />
+      <Variable x:TypeArguments="x:String" Name="StrWorkspaceRoot" />
+      <Variable x:TypeArguments="x:String" Name="StrExcelFilePath" />
+      <Variable x:TypeArguments="scg:List(x:String)" Name="ListCreatedFolders" />
+      <Variable x:TypeArguments="scg:List(x:String)" Name="ListMissingSheets" />
+      <Variable x:TypeArguments="scg:IEnumerable(x:String)" Name="EnumExistingSheets" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Assign DisplayName="Init — ListErrors" sap:VirtualizedContainerService.HintSize="550,175" sap2010:WorkflowViewState.IdRef="Assign_InitErrors">
+      <Assign.To>
+        <OutArgument x:TypeArguments="scg:List(x:String)">[ListErrors]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="scg:List(x:String)">[New List(Of String)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Init — ListCreatedFolders" sap:VirtualizedContainerService.HintSize="550,175" sap2010:WorkflowViewState.IdRef="Assign_InitCreated">
+      <Assign.To>
+        <OutArgument x:TypeArguments="scg:List(x:String)">[ListCreatedFolders]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="scg:List(x:String)">[New List(Of String)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Init — ListMissingSheets" sap:VirtualizedContainerService.HintSize="550,175" sap2010:WorkflowViewState.IdRef="Assign_InitMissing">
+      <Assign.To>
+        <OutArgument x:TypeArguments="scg:List(x:String)">[ListMissingSheets]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="scg:List(x:String)">[New List(Of String)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Extract — WorkspaceRoot" sap:VirtualizedContainerService.HintSize="550,175" sap2010:WorkflowViewState.IdRef="Assign_WsRoot">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[StrWorkspaceRoot]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[If(in_DictConfig IsNot Nothing AndAlso in_DictConfig.ContainsKey("WorkspaceRoot") AndAlso Not String.IsNullOrEmpty(CStr(in_DictConfig("WorkspaceRoot"))), CStr(in_DictConfig("WorkspaceRoot")), "")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Extract — ExcelMasterFilePath" sap:VirtualizedContainerService.HintSize="550,175" sap2010:WorkflowViewState.IdRef="Assign_ExcelPath">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[StrExcelFilePath]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[If(in_DictConfig IsNot Nothing AndAlso in_DictConfig.ContainsKey("ExcelMasterFilePath"), in_DictConfig("ExcelMasterFilePath").ToString, "")]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:LogMessage DisplayName="Log — Validation Started" sap:VirtualizedContainerService.HintSize="550,175" sap2010:WorkflowViewState.IdRef="LogMessage_Start" Level="Info" Message="[&quot;[ValidateEnv] Environment validation started at &quot; &amp; DateTime.Now.ToString(&quot;HH:mm:ss&quot;)]" />
+    <TryCatch DisplayName="ValidateEnvironment — Outer Guard" sap:VirtualizedContainerService.HintSize="550,6320" sap2010:WorkflowViewState.IdRef="TryCatch_Outer">
+      <TryCatch.Try>
+        <Sequence DisplayName="All Validation Checks" sap:VirtualizedContainerService.HintSize="548,5765" sap2010:WorkflowViewState.IdRef="Sequence_Checks">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Assign DisplayName="Init — ListCreatedFolders" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+            <Assign.To>
+              <OutArgument x:TypeArguments="scg:List(x:String)">[ListCreatedFolders]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="scg:List(x:String)">[New List(Of String)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Init — ListMissingSheets" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_2">
+            <Assign.To>
+              <OutArgument x:TypeArguments="scg:List(x:String)">[ListMissingSheets]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="scg:List(x:String)">[New List(Of String)]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Extract — WorkspaceRoot" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_3">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[StrWorkspaceRoot]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[If(in_DictConfig IsNot Nothing AndAlso in_DictConfig.ContainsKey("WorkspaceRoot") AndAlso Not String.IsNullOrEmpty(CStr(in_DictConfig("WorkspaceRoot"))), CStr(in_DictConfig("WorkspaceRoot")), "")]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Extract — ExcelMasterFilePath" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_4">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[StrExcelFilePath]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">[If(in_DictConfig IsNot Nothing AndAlso in_DictConfig.ContainsKey("ExcelMasterFilePath"), in_DictConfig("ExcelMasterFilePath").ToString, "")]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <If Condition="[ListCreatedFolders.Count &gt; 0]" DisplayName="If — Folders Auto-Created" sap:VirtualizedContainerService.HintSize="488,469" sap2010:WorkflowViewState.IdRef="If_FoldersCreated">
+            <If.Then>
+              <ui:LogMessage DisplayName="Log — [2/4] Auto-Created Folders" sap:VirtualizedContainerService.HintSize="334,143" sap2010:WorkflowViewState.IdRef="LogMessage_FoldersWarn" Level="Warn" Message="[&quot;[ValidateEnv] [2/4] WARNING - Auto-created missing folders: &quot; &amp; String.Join(&quot;; &quot;, ListCreatedFolders)]" />
+            </If.Then>
+            <If.Else>
+              <ui:LogMessage DisplayName="Log — [2/4] All Folders Exist" sap:VirtualizedContainerService.HintSize="334,143" sap2010:WorkflowViewState.IdRef="LogMessage_FoldersOk" Level="Info" Message="[&quot;[ValidateEnv] [2/4] All workspace folders exist. OK.&quot;]" />
+            </If.Else>
+          </If>
+          <ui:LogMessage DisplayName="Log — [3/4] Excel File" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="LogMessage_Excel" Level="Info" Message="[&quot;[ValidateEnv] [3/4] Checking Excel master file: &quot; &amp; If(String.IsNullOrEmpty(StrExcelFilePath), &quot;(path not set in config)&quot;, StrExcelFilePath)]" />
+          <If Condition="[String.IsNullOrEmpty(StrExcelFilePath) OrElse Not System.IO.File.Exists(StrExcelFilePath)]" DisplayName="If — Excel Missing" sap:VirtualizedContainerService.HintSize="488,1294" sap2010:WorkflowViewState.IdRef="If_ExcelMissing">
+            <If.Then>
+              <Sequence DisplayName="Seq — Excel Not Found" sap:VirtualizedContainerService.HintSize="486,349" sap2010:WorkflowViewState.IdRef="Seq_ExcelNotFound">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:LogMessage DisplayName="Log — Excel Not Found" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="LogMessage_ExcelErr" Level="Error" Message="[&quot;[ValidateEnv] [3/4] ERROR - Excel master file not found: '&quot; &amp; StrExcelFilePath &amp; &quot;'&quot;]" />
+                <Throw Exception="[new BusinessRuleException(&quot;[ExcelFile] Master file not found or path empty: &quot; &amp; StrExcelFilePath)]" sap:VirtualizedContainerService.HintSize="452,114" sap2010:WorkflowViewState.IdRef="Throw_1" />
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Sequence DisplayName="Seq — Test Excel Access" sap:VirtualizedContainerService.HintSize="486,806" sap2010:WorkflowViewState.IdRef="Seq_TestExcel">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <TryCatch DisplayName="TryCatch — Test Excel Read" sap:VirtualizedContainerService.HintSize="452,580" sap2010:WorkflowViewState.IdRef="TryCatch_ExcelLock">
+                  <TryCatch.Try>
+                    <ui:ReadRange DataTable="{x:Null}" Range="{x:Null}" AddHeaders="True" DisplayName="Read Range — Test Open" sap:VirtualizedContainerService.HintSize="450,195" sap2010:WorkflowViewState.IdRef="ReadRange_TestOpen" SheetName="1_BANCI_DEPOZITARE" WorkbookPath="[StrExcelFilePath]" />
+                  </TryCatch.Try>
+                  <TryCatch.Catches>
+                    <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch_ExcelLock">
+                      <ActivityAction x:TypeArguments="s:Exception">
+                        <ActivityAction.Argument>
+                          <DelegateInArgument x:TypeArguments="s:Exception" Name="exLock" />
+                        </ActivityAction.Argument>
+                        <Throw Exception="[new BusinessRuleException(&quot;[ExcelFile] File is locked or inaccessible: &quot; &amp; exLock.Message)]" sap:VirtualizedContainerService.HintSize="450,91" sap2010:WorkflowViewState.IdRef="Throw_2" />
+                      </ActivityAction>
+                    </Catch>
+                  </TryCatch.Catches>
+                  <TryCatch.Finally>
+                    <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </Sequence>
+                  </TryCatch.Finally>
+                </TryCatch>
+                <ui:LogMessage DisplayName="Log — Excel Check Done" sap:VirtualizedContainerService.HintSize="452,166" sap2010:WorkflowViewState.IdRef="LogMessage_ExcelDone" Level="Info" Message="[&quot;[ValidateEnv] [3/4] File accessibility check done. Errors so far: &quot; &amp; ListErrors.Count.ToString()]" />
+              </Sequence>
+            </If.Else>
+          </If>
+          <If Condition="[Not String.IsNullOrEmpty(StrExcelFilePath) AndAlso System.IO.File.Exists(StrExcelFilePath)]" DisplayName="If — Run Sheet Tab Check" sap:VirtualizedContainerService.HintSize="514,2196" sap2010:WorkflowViewState.IdRef="If_RunTabCheck">
+            <If.Then>
+              <Sequence DisplayName="Seq — Check Sheet Tabs" sap:VirtualizedContainerService.HintSize="512,1999" sap2010:WorkflowViewState.IdRef="Seq_TabCheck">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:LogMessage DisplayName="Log — [4/4] Sheet Tabs" sap:VirtualizedContainerService.HintSize="478,175" sap2010:WorkflowViewState.IdRef="LogMessage_Tabs" Level="Info" Message="[&quot;[ValidateEnv] [4/4] Inspecting sheet tabs via Get Sheets...&quot;]" />
+                <TryCatch DisplayName="TryCatch — Get Sheets" sap:VirtualizedContainerService.HintSize="478,693" sap2010:WorkflowViewState.IdRef="TryCatch_GetSheets">
+                  <TryCatch.Try>
+                    <ui:GetSheets DisplayName="Get Sheets" sap:VirtualizedContainerService.HintSize="450,91" sap2010:WorkflowViewState.IdRef="GetSheets_1" Result="[EnumExistingSheets]" WorkbookPath="[StrExcelFilePath]" />
+                  </TryCatch.Try>
+                  <TryCatch.Catches>
+                    <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch_GetSheets">
+                      <ActivityAction x:TypeArguments="s:Exception">
+                        <ActivityAction.Argument>
+                          <DelegateInArgument x:TypeArguments="s:Exception" Name="exSheets" />
+                        </ActivityAction.Argument>
+                        <Sequence DisplayName="Seq — Handle Sheet Error" sap:VirtualizedContainerService.HintSize="450,349" sap2010:WorkflowViewState.IdRef="Seq_SheetErr">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <Throw Exception="[new BusinessRuleException(&quot;[ExcelTabs] Cannot read sheet tabs: &quot; &amp; exSheets.Message)]" sap:VirtualizedContainerService.HintSize="416,123" sap2010:WorkflowViewState.IdRef="Throw_3" />
+                          <Assign DisplayName="Reset ExistingSheets" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_ResetSheets">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="scg:IEnumerable(x:String)">[EnumExistingSheets]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="scg:IEnumerable(x:String)">[New String() {}]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                        </Sequence>
+                      </ActivityAction>
+                    </Catch>
+                  </TryCatch.Catches>
+                  <TryCatch.Finally>
+                    <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </Sequence>
+                  </TryCatch.Finally>
+                </TryCatch>
+                <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="ForEach — Check Required Sheets" sap:VirtualizedContainerService.HintSize="478,563" sap2010:WorkflowViewState.IdRef="ForEach_ReqSheets" Values="[New String() {&quot;1_BANCI_DEPOZITARE&quot;, &quot;5_E-money (IEME)_DEPOZITARE&quot;, &quot;10_CAR_DEPOZITARE&quot;, &quot;2_ASIGURATORI&quot;, &quot;3_SAI_AFIA&quot;, &quot;4_SSIF_SFIM+CUSTODIE+8DC&quot;, &quot;9_Alte EPSAI_CIPJ_PJSI (2)&quot;, &quot;11_ENTIT INVESTITII FONDURI&quot;, &quot;Populatie &quot; + Now.Year.ToString() + &quot;_fara CAR&quot;, &quot;Populatie &quot; + Now.Year.ToString() + &quot;_CAR&quot;, &quot;Populatie &quot; + Now.Year.ToString() + &quot;_FONDURI&quot;, &quot;Nu mai sunt in populatie &quot; + Now.Year.ToString()}]">
+                  <ui:ForEach.Body>
+                    <ActivityAction x:TypeArguments="x:String">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="x:String" Name="reqSheet" />
+                      </ActivityAction.Argument>
+                      <If Condition="[EnumExistingSheets Is Nothing OrElse Not EnumExistingSheets.Contains(reqSheet)]" DisplayName="If — Sheet Missing" sap:VirtualizedContainerService.HintSize="452,362" sap2010:WorkflowViewState.IdRef="If_SheetMissing">
+                        <If.Then>
+                          <Assign DisplayName="Add Missing Sheet" sap:VirtualizedContainerService.HintSize="450,143" sap2010:WorkflowViewState.IdRef="Assign_MissingSheet">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="scg:List(x:String)">[ListMissingSheets]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="scg:List(x:String)">[ListMissingSheets.Append(reqSheet).ToList()]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                        </If.Then>
+                        <If.Else>
+                          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </Sequence>
+                        </If.Else>
+                      </If>
+                    </ActivityAction>
+                  </ui:ForEach.Body>
+                </ui:ForEach>
+                <If Condition="[ListMissingSheets.Count &gt; 0]" DisplayName="If — Missing Sheets Found" sap:VirtualizedContainerService.HintSize="478,342" sap2010:WorkflowViewState.IdRef="If_MissingSheets">
+                  <If.Then>
+                    <Throw Exception="[New BusinessRuleException(&quot;[ExcelTabs] Missing required sheets (&quot; &amp; ListMissingSheets.Count.ToString() &amp; &quot;): &quot; &amp; String.Join(&quot;, &quot;, ListMissingSheets))]" sap:VirtualizedContainerService.HintSize="450,91" sap2010:WorkflowViewState.IdRef="Throw_5" />
+                  </If.Then>
+                  <If.Else>
+                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </Sequence>
+                  </If.Else>
+                </If>
+                <ui:LogMessage DisplayName="Log — [4/4] Tab Check Done" sap:VirtualizedContainerService.HintSize="478,166" sap2010:WorkflowViewState.IdRef="LogMessage_TabsDone" Level="Info" Message="[&quot;[ValidateEnv] [4/4] Sheet tab check done. Missing: &quot; &amp; If(ListMissingSheets.Count = 0, &quot;none&quot;, String.Join(&quot;, &quot;, ListMissingSheets))]" />
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="512,90" sap2010:WorkflowViewState.IdRef="Sequence_1">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </Sequence>
+            </If.Else>
+          </If>
+          <Assign DisplayName="Set Validation Result" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_Result">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Boolean">[out_IsValidationPassed]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Boolean">[ListErrors.Count = 0]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <If Condition="[out_IsValidationPassed]" DisplayName="If — All Checks Passed" sap:VirtualizedContainerService.HintSize="488,696" sap2010:WorkflowViewState.IdRef="If_FinalEval">
+            <If.Then>
+              <ui:LogMessage DisplayName="Log — ALL CHECKS PASSED" sap:VirtualizedContainerService.HintSize="450,143" sap2010:WorkflowViewState.IdRef="LogMessage_Pass" Level="Info" Message="[&quot;[ValidateEnv] ALL CHECKS PASSED (4/4). Environment is ready.&quot;]" />
+            </If.Then>
+            <If.Else>
+              <Sequence DisplayName="Seq — Log Failure Report" sap:VirtualizedContainerService.HintSize="450,401" sap2010:WorkflowViewState.IdRef="Seq_FailReport">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:LogMessage DisplayName="Log — VALIDATION FAILED (Count)" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_FailCount" Level="Error" Message="[&quot;[ValidateEnv] VALIDATION FAILED - &quot; &amp; ListErrors.Count.ToString() &amp; &quot; issue(s) found.&quot;]" />
+                <ui:LogMessage DisplayName="Log — VALIDATION FAILED (Detail)" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_FailDetail" Level="Error" Message="[&quot;[ValidateEnv] Issues: &quot; &amp; String.Join(&quot; | &quot;, ListErrors)]" />
+              </Sequence>
+            </If.Else>
+          </If>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch_Unexpected">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="ex_Unexpected" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Seq — Handle Unexpected Exception" sap:VirtualizedContainerService.HintSize="522,401" sap2010:WorkflowViewState.IdRef="Seq_UnexpectedEx">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:LogMessage DisplayName="Log — Unexpected Exception" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="LogMessage_Unexpected" Level="Error" Message="[&quot;[ValidateEnv] UNEXPECTED EXCEPTION: &quot; &amp; ex_Unexpected.GetType().Name &amp; &quot; - &quot; &amp; ex_Unexpected.Message]" />
+              <Assign DisplayName="Set Validation = False" sap:VirtualizedContainerService.HintSize="488,166" sap2010:WorkflowViewState.IdRef="Assign_FalseOnEx">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Boolean">[out_IsValidationPassed]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+                </Assign.Value>
+              </Assign>
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+      <TryCatch.Finally>
+        <ui:LogMessage DisplayName="Log — Validation Ended" sap:VirtualizedContainerService.HintSize="486,91" sap2010:WorkflowViewState.IdRef="LogMessage_End" Level="Info" Message="[&quot;[ValidateEnv] Validation ended. Result: &quot; &amp; out_IsValidationPassed.ToString() &amp; &quot; | Issues found: &quot; &amp; ListErrors.Count.ToString()]" />
+      </TryCatch.Finally>
+    </TryCatch>
+  </Sequence>
+</Activity>

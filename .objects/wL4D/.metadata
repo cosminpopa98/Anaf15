@@ -1,0 +1,12 @@
+﻿{
+  "Name": "Chrome Autoritatea de Supraveghere Financiară",
+  "Type": "App",
+  "Id": "wL4D0uNIZ0aTdsYv_ngAZA",
+  "Reference": "v5azIUyBXEyi9dDb5OaNQw/wL4D0uNIZ0aTdsYv_ngAZA",
+  "Created": "2026-05-27T10:14:41.7800035Z",
+  "Updated": "2026-05-27T10:14:41.7800035Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=25.10.33.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=25.12.1.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

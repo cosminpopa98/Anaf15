@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Entităţi radiate din re…",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "peE8w73t80mwjcX-sPwHGQ",
+  "Reference": "v5azIUyBXEyi9dDb5OaNQw/peE8w73t80mwjcX-sPwHGQ",
+  "ParentRef": "v5azIUyBXEyi9dDb5OaNQw/JsyQZqHBV0ur--tWH0r1Hg",
+  "Created": "2026-05-27T10:14:42.6466075Z",
+  "Updated": "2026-05-27T10:14:42.6466075Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=25.10.33.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=25.12.1.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}
